@@ -117,7 +117,8 @@ const first = ORDER.find(i => GAMES[i].live) ?? 3;                         // th
 const lede = all8 ? 'Eight new incremental games, each about one thing getting bigger. Each has an ending. All of them are free, and they play in this tab.'
   : liveN ? `Eight new incremental games, each about one thing getting bigger. ${NUM[liveN]} ${liveN === 1 ? 'is' : 'are'} out: free, and ${liveN === 1 ? 'it plays' : 'they play'} in this tab. The other ${NUM[8 - liveN].toLowerCase()} ${liveN === 7 ? 'is' : 'are'} being finished.`
   : 'Eight new incremental games, each about one thing getting bigger. They are being finished now.';
-const desc = all8 ? 'Eight new incremental games with real endings. Play free in your browser, or download for Windows, Mac, Linux and Android.'
+const allFiles = GAMES.every(g => ['windows', 'mac', 'linux', 'android'].every(o => g.assets?.[o]));   // promise downloads only when every one is out
+const desc = all8 ? `Eight new incremental games with real endings. Play free in your browser${allFiles ? ', or download for Windows, Mac, Linux and Android' : ''}.`
   : liveN ? `Eight new incremental games with real endings. ${NUM[liveN]} ${liveN === 1 ? 'is' : 'are'} out now, free in your browser. The rest are on the way.` : 'Eight new incremental games with real endings. They are being finished now.';
 const was = path.join(FINAL, 'index.html');
 if (!DEV && existsSync(was) && !process.argv.includes('--allow-removal')) {
