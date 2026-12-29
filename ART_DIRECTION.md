@@ -7,6 +7,7 @@
 **The page is the machine.**
 - *Bench* (hero, picker, how-to, credits): cool galvanised grey `#DDE1DD`, ink `#14181A`. Quiet, so the enamel is the only colour.
 - *The counter*: real cylinders (ten faces in CSS 3D), knurled edges, a crackle-black housing. A drum turns one notch, overshoots and settles; a carry travels left with a small delay. That carry is the one piece of signature motion.
+- *The machine in the picture* is the same counter, modelled and path-traced in bloodshot, with one object per game on it. It is the picker: say a mood and the counter answers, or click the object itself.
 - *The little counter* stays at the top of the page while you scroll. Its eight drums are links to the eight games, and it keeps counting.
 - *Eight takeovers*: reach a game and the whole width becomes its enamel. Each one has **its own number** on a gauge that you wind with the scroll (birds, metres drained, storeys, the width of your glass from a marble to the moon), and one drawn scene that obeys that same number: the sea drains out of the section, the dragon's shadow outgrows it, the wrecking ball swings through it. Same machine, eight behaviours, no two layouts alike.
 

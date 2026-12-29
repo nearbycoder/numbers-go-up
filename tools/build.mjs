@@ -96,9 +96,7 @@ for (const t of TECHNIQUES) {
 }
 
 /* ---------- hero art ---------- */
-let art = {};
-if (existsSync(path.join(ROOT, 'art/site.json'))) art = JSON.parse(readFileSync(path.join(ROOT, 'art/site.json'), 'utf8'));
-for (const [k, v] of Object.entries(art)) if (v.src) v.out = await pics(path.join(ROOT, 'art', v.src), k, v.widths || [800, 1600], v.quality || 80);
+const wide = await pics(path.join(ROOT, 'art/hero.jpg'), 'machine', [960, 1600, 2560], 78), tall = await pics(path.join(ROOT, 'art/hero-tall.jpg'), 'machine-tall', [540, 1080], 76);
 
 /* ---------- files ---------- */
 await fs.cp(path.join(ROOT, 'src/fonts'), path.join(DIST, 'fonts'), { recursive: true });
@@ -115,7 +113,7 @@ const dl = g => {
 };
 const gaugeEnd = g => g.gauge.metres ? '3,474 km' : Number(g.gauge.to).toLocaleString('en-US');
 const game = (g, i) => `
-<section class="game g-${g.key}" id="${g.slug}" data-i="${i}" aria-labelledby="t-${g.key}">
+<section class="game g-${g.key}${g.card || g.loop ? '' : ' bare'}" id="${g.slug}" data-i="${i}" aria-labelledby="t-${g.key}">
   <div class="scene" aria-hidden="true">${scenes[g.key]()}</div>
   <div class="plate">
     <h2 id="t-${g.key}">${g.lines.map(l => `<span>${esc(l)}</span>`).join(' ')}</h2>
@@ -158,6 +156,7 @@ const making = `
   </div>
 </section>`;
 
+const ORDER = [3, 6, 2, 4, 1, 0, 5, 7];
 const anySums = GAMES.filter(g => g.sums);
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -186,7 +185,6 @@ const html = `<!DOCTYPE html>
 </header>
 <main>
 <section class="hero" aria-labelledby="t-hero">
-  ${art.hero?.out ? `<img class="heroart" src="${art.hero.out.src}" srcset="${art.hero.out.set}" sizes="100vw" alt="${esc(art.hero.alt || '')}" fetchpriority="high">` : ''}
   <h1 id="t-hero"><span>Numbers</span> <span>Go</span> <span>Up</span></h1>
   <div class="counter" id="counter">
     <div class="drums" role="group" aria-label="A counter you can push">${GAMES.map((g, i) => `<button type="button" class="drum d-${g.key}" data-k="${7 - i}" aria-label="Push the ${['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands', 'millions', 'ten millions'][7 - i]} drum"><span class="cyl">${Array.from({ length: 10 }, (_, n) => `<i style="--i:${n}">${n}</i>`).join('')}</span></button>`).join('')}</div>
@@ -199,9 +197,13 @@ const html = `<!DOCTYPE html>
   </div>
 </section>
 
-<section class="bench pick" id="pick" aria-labelledby="t-pick">
-  <h2 id="t-pick">What are you in the mood for?</h2>
-  <ul class="moods">${GAMES.map((g, i) => ({ g, i })).sort((a, b) => [3, 6, 2, 4, 1, 0, 5, 7].indexOf(a.i) - [3, 6, 2, 4, 1, 0, 5, 7].indexOf(b.i)).map(({ g, i }) => `<li><a href="#${g.slug}" data-pick="${i}">${esc(g.mood)}</a></li>`).join('')}</ul>
+<section class="pick" id="pick" aria-labelledby="t-pick">
+  <div class="machine">
+    <picture><source media="(max-width: 899px)" srcset="${tall.set}" sizes="100vw"><img src="${wide.src}" srcset="${wide.set}" sizes="100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A brass and black counter with eight enamelled drums on a workbench at night. A small dragon, a starling, a volcano, a comet and a crane stand on it. A toy snowplough, a glass moon and a bucket of sea are beside it."></picture>
+    ${GAMES.map((g, i) => `<a class="spot s-${g.key} d-${g.key}" href="#${g.slug}" data-spot="${i}" tabindex="-1" aria-hidden="true"><span>${esc(g.title)}</span></a>`).join('')}
+    <div class="ask"><h2 id="t-pick">What are you in the mood for?</h2>
+    <ul class="moods">${GAMES.map((g, i) => ({ g, i })).sort((a, b) => ORDER.indexOf(a.i) - ORDER.indexOf(b.i)).map(({ g, i }) => `<li><a href="#${g.slug}" data-pick="${i}">${esc(g.mood)}</a></li>`).join('')}</ul></div>
+  </div>
   <div class="answer" id="answer">
     <div class="ansdrum" aria-hidden="true"><div class="anscyl">${GAMES.map((g, i) => `<b class="d-${g.key}" style="--i:${i}">${esc(g.title)}</b>`).join('')}</div></div>
     <div class="anstext" aria-live="polite">${GAMES.map((g, i) => `<div data-ans="${i}"${i === 3 ? '' : ' hidden'}><p><strong class="vh">${esc(g.title)}. </strong>${esc(g.why)}</p><p class="ansgo">${g.live ? `<a class="play" href="${g.home}play/" aria-label="Play ${esc(g.title)}">Play</a>` : ''}<a href="#${g.slug}">See it first</a></p></div>`).join('')}</div>
@@ -245,6 +247,6 @@ if (!DEV && /stand-in|size to come/i.test(html)) throw new Error('stand-in reach
 const size = async d => (await Promise.all((await fs.readdir(d, { withFileTypes: true, recursive: true })).filter(e => e.isFile()).map(async e => [e.name, (await fs.stat(path.join(e.parentPath, e.name))).size])));
 const all = await size(DIST), vid = all.filter(([n]) => n.endsWith('.mp4')).reduce((a, [, s]) => a + s, 0), tot = all.reduce((a, [, s]) => a + s, 0);
 await fs.rm(FINAL, { recursive: true, force: true }); await fs.rename(DIST, FINAL);
-console.log(`${path.relative(ROOT, FINAL)}/ written: ${mb(tot - vid)} without videos, ${mb(vid || 1)} of video`);
+console.log(`${path.relative(ROOT, FINAL)}/ written: ${mb(tot - vid)} without videos, ${vid ? mb(vid) + " of video" : "no videos yet"}`);
 if (missing.length) console.log(`\nWaiting for the games (${missing.length})${DEV ? ', shown as stand-ins' : ', left out'}:\n  ` + missing.join('\n  '));
 if (missing.length && STRICT) process.exit(1);

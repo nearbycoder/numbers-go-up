@@ -19,6 +19,6 @@ Publish the contents of `dist/` as the root of the `gh-pages` branch.
 
 Where things are: words and facts in `content/games.mjs`, the drawn scene for each game in `src/scenes.mjs`, look and layout in `src/styles.css`, the counter and everything that moves in `src/main.js`, reasons in `ART_DIRECTION.md`.
 
-**Before/after captures** are matched by name. Any of `07-planar-reflection-on.jpg`, `reflection_after.png` or `on/07.webp`, with a matching off or before file, will be found. **Hero art** is optional: put a picture in `art/` and describe it in `art/site.json` as `{"hero": {"src": "file.png", "alt": "..."}}`.
+**Before/after captures** are matched by name. Any of `07-planar-reflection-on.jpg`, `reflection_after.png` or `on/07.webp`, with a matching off or before file, will be found. **Art**: `art/hero.jpg` and `art/hero-tall.jpg` are bloodshot renders. The clickable objects in them are placed in `src/styles.css` (`.s-barn` and so on), so move those if the picture changes.
 
 Code is MIT. Fonts are under the SIL Open Font Licence, in `src/fonts/`. Made with Claude.

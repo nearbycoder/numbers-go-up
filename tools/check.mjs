@@ -35,7 +35,7 @@ const ORIGIN = `http://127.0.0.1:${srv.address().port}`, URL_ = ORIGIN + BASE;
 const prof = await fs.mkdtemp(path.join(os.tmpdir(), 'ngu-chrome-'));
 const chrome = spawn('google-chrome-stable', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', '--renderer-process-limit=2', '--mute-audio', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 process.on('exit', () => chrome.kill('SIGKILL')); for (const g of ['SIGTERM', 'SIGINT']) process.on(g, () => process.exit(1));
-const wsUrl = await new Promise((ok, no) => { let t = ''; chrome.stderr.on('data', d => { t += d; const m = /ws:\/\/\S+/.exec(t); if (m) ok(m[0]); }); setTimeout(() => no(new Error('Chrome did not start: ' + t.slice(-400))), 20000).unref(); });
+const wsUrl = await new Promise((ok, no) => { let t = ''; chrome.stderr.on('data', d => { t += d; const m = /ws:\/\/\S+/.exec(t); if (m) ok(m[0]); }); setTimeout(() => no(new Error('Chrome did not start: ' + t.slice(-400))), 180000).unref(); });
 const ws = new WebSocket(wsUrl); await new Promise(r => { ws.onopen = r; });
 let id = 0; const pend = new Map(), hear = new Set();
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const p = pend.get(m.id); pend.delete(m.id); m.error ? p.no(new Error(m.error.message)) : p.ok(m.result); } else hear.forEach(f => f(m)); };
@@ -65,7 +65,7 @@ async function open(w, h, { js = true, reduced = false, label }) {
   return { c, ev, shot: async n => { const { data } = await c('Page.captureScreenshot', { format: 'jpeg', quality: 82 }); await fs.mkdir(path.dirname(n), { recursive: true }); await fs.writeFile(n, Buffer.from(data, 'base64')); }, size: () => [bytes, vid], close: async () => { hear.delete(f); await send('Target.closeTarget', { targetId }); } };
 }
 const OVER = `(()=>{const W=document.documentElement.clientWidth,o=[];if(document.documentElement.scrollWidth>W+1)o.push('page is '+document.documentElement.scrollWidth+' wide');
-for(const e of document.querySelectorAll('h1,h2,h2 span,h3,p,a,button,dd,dt,li,.gval,.play,figcaption')){if(e.closest('.scene,.tlist,.ansdrum,.mini,[hidden],.skip'))continue;const r=e.getBoundingClientRect();if(r.width&&(r.right>W+1.5||r.left<-1.5||(e.matches('h1,h2,h2 span')&&e.scrollWidth>e.clientWidth+2&&e.clientWidth))&&getComputedStyle(e).position!=='absolute')o.push(e.tagName.toLowerCase()+'.'+e.className+' "'+e.textContent.trim().slice(0,30)+'" '+Math.round(r.left)+'..'+Math.round(r.right))}return o})()`;
+for(const e of document.querySelectorAll('h1,h2,h2 span,h3,p,a,button,dd,dt,li,.gval,.play,figcaption')){if(e.closest('.scene,.tlist,.ansdrum,.spot,.mini,[hidden],.skip'))continue;const r=e.getBoundingClientRect();if(r.width&&(r.right>W+1.5||r.left<-1.5||(e.matches('h1,h2,h2 span')&&e.scrollWidth>e.clientWidth+2&&e.clientWidth))&&getComputedStyle(e).position!=='absolute')o.push(e.tagName.toLowerCase()+'.'+e.className+' "'+e.textContent.trim().slice(0,30)+'" '+Math.round(r.left)+'..'+Math.round(r.right))}return o})()`;
 const small = [];
 let t;
 try {
@@ -73,7 +73,7 @@ try {
     const h = SIZES[w] || 900, label = `${w}px`, out = path.join(SHOTS, String(w)); await fs.rm(out, { recursive: true, force: true });
     t = await open(w, h, { label });
     const go = async (y) => { await t.ev(`scrollTo({top:${y},behavior:'instant'})`); await sleep(700); };
-    if (!only) {
+    if (!only || only === 'pick') {
       await sleep(400); await t.shot(path.join(out, '00-hero.jpg'));
       const y = await t.ev(`document.querySelector('#pick').getBoundingClientRect().top+scrollY-56`); await go(y); await t.shot(path.join(out, '01-pick.jpg'));
     }
@@ -101,6 +101,17 @@ try {
     await t.c('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 }); await sleep(2000); await t.c('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 }); await sleep(500);
     const b = await t.ev(read); if (b < a + 40) fails.push(`toy: holding the tens drum went from ${a} to ${b}`);
     await t.shot(path.join(SHOTS, 'toy.jpg'));
+    // picker, clips and sliders
+    const right = await t.ev(`(()=>{const bad=[];for(const a of document.querySelectorAll('[data-pick]')){a.click();const on=[...document.querySelectorAll('[data-ans]')].filter(x=>!x.hidden);if(on.length!==1||on[0].dataset.ans!==a.dataset.pick)bad.push(a.textContent)}for(const a of document.querySelectorAll('a[data-tech]')){a.click();const on=document.querySelectorAll('.ba.show');if(on.length!==1||on[0].dataset.n!==a.dataset.tech)bad.push('technique '+a.dataset.tech)}const r=document.querySelector('.ba.show input');if(r){r.value=20;r.dispatchEvent(new Event('input'));if(r.parentElement.style.getPropertyValue('--x')!=='20%')bad.push('slider')}return bad})()`);
+    for (const b of right) fails.push(`picker or slider: ${b}`);
+    const clips = await t.ev(`document.querySelectorAll('.screen video').length`);
+    for (let i = 0; i < clips; i++) {
+      await t.ev(`document.querySelectorAll('.screen video')[${i}].scrollIntoView({block:'center',behavior:'instant'})`);
+      let ok = false; for (let k = 0; k < 40 && !ok; k++) { await sleep(250); ok = await t.ev(`(v=>!v.paused&&v.currentTime>0)(document.querySelectorAll('.screen video')[${i}])`); }
+      if (!ok) fails.push(`clip ${i + 1} did not play when visible`);
+      await t.ev(`scrollTo({top:0,behavior:'instant'})`); await sleep(500); if (!(await t.ev(`document.querySelectorAll('.screen video')[${i}].paused`))) fails.push(`clip ${i + 1} kept playing out of sight`);
+    }
+    if (clips) console.log(`${clips} clips: play in view, stop out of view`);
     await t.ev(`dispatchEvent(new Event('pagehide'))`); const kept = await t.ev(`JSON.parse(localStorage.getItem('numbers-go-up.v1')).n`); if (kept < b) fails.push('toy: not saved');
     await t.ev(`localStorage.setItem('numbers-go-up.v1','{broken')`); await t.close();
     t = await open(1440, 900, { label: 'damaged save' }); await t.ev(`localStorage.clear()`); await t.close();

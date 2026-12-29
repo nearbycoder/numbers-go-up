@@ -94,6 +94,8 @@ setTimeout(() => { if (n < 10) tell(WOKE[0]); }, 2600);
 /* ================= picker ================= */
 const picks = $$('[data-pick]'), cyl = $('.anscyl');
 let turnTo = 3;
+const light = i => $$('.spot').forEach(s => s.classList.toggle('lit', +s.dataset.spot === i));
+light(3);
 picks.forEach(a => {
   a.setAttribute('role', 'button');
   const on = e => {
@@ -102,7 +104,7 @@ picks.forEach(a => {
     cyl.style.setProperty('--a', turnTo * 45 + 'deg');
     picks.forEach(p => p.setAttribute('aria-pressed', String(p === a)));
     $$('[data-ans]').forEach(x => { x.hidden = +x.dataset.ans !== i; });
-    if (innerWidth < 900) $('#answer').scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
+    light(i);
   };
   a.addEventListener('click', on); a.addEventListener('keydown', e => { if (e.key === ' ') on(e); });
   a.setAttribute('aria-pressed', String(+a.dataset.pick === 3));
