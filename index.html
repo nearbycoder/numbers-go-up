@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numbers Go Up: eight incremental games, free in your browser</title>
+<meta name="description" content="Eight new incremental games with real endings. One is out now, free in your browser. The rest are on the way.">
+<link rel="canonical" href="https://nearbycoder.github.io/numbers-go-up/">
+<meta name="theme-color" content="#15181A">
+<meta property="og:type" content="website"><meta property="og:title" content="Numbers Go Up"><meta property="og:description" content="Eight new incremental games with real endings. One is out now, free in your browser. The rest are on the way."><meta property="og:url" content="https://nearbycoder.github.io/numbers-go-up/"><meta property="og:image" content="https://nearbycoder.github.io/numbers-go-up/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A brass counter with eight coloured drums on a workbench, with a small dragon, a starling, a volcano, a comet and a crane on top">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.6868edb2.css">
+<script type="module" src="main.fa17517b.js"></script>
+</head>
+<body>
+<a class="skip" href="#games">Skip to the games</a>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Numbers Go Up, top of the page">Numbers <span>Go</span> <span>Up</span></a>
+  <nav class="mini" aria-label="The eight games"><a href="#bigger-than-the-barn" class="d-barn" data-i="0" aria-label="Bigger Than the Barn"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">Bigger Than the Barn</span></a><a href="#ten-foot-drifts" class="d-drifts" data-i="1" aria-label="Ten Foot Drifts"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">Ten Foot Drifts</span></a><a href="#down-by-friday" class="d-friday" data-i="2" aria-label="Down by Friday"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">Down by Friday</span></a><a href="#ten-thousand-starlings" class="d-starlings" data-i="3" aria-label="Ten Thousand Starlings"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">Ten Thousand Starlings</span></a><a href="#bail-out-the-sea" class="d-sea" data-i="4" aria-label="Bail Out the Sea"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">Bail Out the Sea</span></a><a href="#new-land-smell" class="d-land" data-i="5" aria-label="New Land Smell"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">New Land Smell</span></a><a href="#one-good-breath" class="d-breath" data-i="6" aria-label="One Good Breath"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">One Good Breath</span></a><a href="#the-long-way-round" class="d-round" data-i="7" aria-label="The Long Way Round"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip" aria-hidden="true">The Long Way Round</span></a></nav>
+  <a class="help" href="#downloads">Downloads</a>
+</header>
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <h1 id="t-hero"><span>Numbers</span> <span>Go</span> <span>Up</span></h1>
+  <div class="counter" id="counter">
+    <div class="drums" role="group" aria-label="A counter you can push" aria-describedby="now"><button type="button" class="drum d-barn" data-k="7" aria-label="Push the ten millions drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button><button type="button" class="drum d-drifts" data-k="6" aria-label="Push the millions drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button><button type="button" class="drum d-friday" data-k="5" aria-label="Push the hundred thousands drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button><button type="button" class="drum d-starlings" data-k="4" aria-label="Push the ten thousands drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button><button type="button" class="drum d-sea" data-k="3" aria-label="Push the thousands drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button><button type="button" class="drum d-land" data-k="2" aria-label="Push the hundreds drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button><button type="button" class="drum d-breath" data-k="1" aria-label="Push the tens drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button><button type="button" class="drum d-round" data-k="0" aria-label="Push the ones drum"><span class="cyl"><i style="--i:0">0</i><i style="--i:1">1</i><i style="--i:2">2</i><i style="--i:3">3</i><i style="--i:4">4</i><i style="--i:5">5</i><i style="--i:6">6</i><i style="--i:7">7</i><i style="--i:8">8</i><i style="--i:9">9</i></span></button></div>
+    <ul class="under"><li><a href="#bigger-than-the-barn">Bigger Than the Barn <small>soon</small></a></li><li><a href="#ten-foot-drifts">Ten Foot Drifts</a></li><li><a href="#down-by-friday">Down by Friday <small>soon</small></a></li><li><a href="#ten-thousand-starlings">Ten Thousand Starlings <small>soon</small></a></li><li><a href="#bail-out-the-sea">Bail Out the Sea <small>soon</small></a></li><li><a href="#new-land-smell">New Land Smell <small>soon</small></a></li><li><a href="#one-good-breath">One Good Breath <small>soon</small></a></li><li><a href="#the-long-way-round">The Long Way Round <small>soon</small></a></li></ul>
+    <p class="vh" id="now">The number is 0.</p>
+  </div>
+  <div class="hero-foot">
+    <p class="lede">Eight new incremental games, each about one thing getting bigger. One is out: free, and it plays in this tab. The other seven are being finished.</p>
+    <div class="toy"><p class="say" id="say" aria-live="polite">Eight drums, one for each game.</p><button type="button" id="zero" hidden>Back to zero</button></div>
+    <div class="go"><a class="play" href="https://nearbycoder.github.io/ten-foot-drifts/play/">Play Ten Foot Drifts</a><a class="down" href="#pick">Pick a game</a><a class="todl" href="#downloads">Downloads</a></div>
+  </div>
+</section>
+
+<section class="pick" id="pick" aria-labelledby="t-pick">
+  <div class="machine">
+    <div class="mpic"><picture><source media="(max-width: 899px)" srcset="media/machine-tall-540.2fca56.webp 540w, media/machine-tall-1080.17662f.webp 1080w" sizes="100vw"><img src="media/machine-2560.43c86e.webp" srcset="media/machine-960.474d53.webp 960w, media/machine-1600.1cb2d8.webp 1600w, media/machine-2560.43c86e.webp 2560w" sizes="100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A brass and black counter with eight enamelled drums on a workbench at night. A small dragon, a starling, a volcano, a comet and a crane stand on it. A toy snowplough, a glass moon and a bucket of sea are beside it."></picture>
+    <a class="spot s-barn d-barn" href="#bigger-than-the-barn" data-spot="0" tabindex="-1" aria-hidden="true"><span>Bigger Than the Barn</span></a><a class="spot s-drifts d-drifts" href="#ten-foot-drifts" data-spot="1" tabindex="-1" aria-hidden="true"><span>Ten Foot Drifts</span></a><a class="spot s-friday d-friday" href="#down-by-friday" data-spot="2" tabindex="-1" aria-hidden="true"><span>Down by Friday</span></a><a class="spot s-starlings d-starlings" href="#ten-thousand-starlings" data-spot="3" tabindex="-1" aria-hidden="true"><span>Ten Thousand Starlings</span></a><a class="spot s-sea d-sea" href="#bail-out-the-sea" data-spot="4" tabindex="-1" aria-hidden="true"><span>Bail Out the Sea</span></a><a class="spot s-land d-land" href="#new-land-smell" data-spot="5" tabindex="-1" aria-hidden="true"><span>New Land Smell</span></a><a class="spot s-breath d-breath" href="#one-good-breath" data-spot="6" tabindex="-1" aria-hidden="true"><span>One Good Breath</span></a><a class="spot s-round d-round" href="#the-long-way-round" data-spot="7" tabindex="-1" aria-hidden="true"><span>The Long Way Round</span></a></div>
+    <div class="ask"><h2 id="t-pick">What are you in the mood for?</h2>
+    <ul class="moods"><li><a href="#ten-thousand-starlings" data-pick="3">I have five minutes <small>soon</small></a></li><li><a href="#one-good-breath" data-pick="6">Calm me down <small>soon</small></a></li><li><a href="#down-by-friday" data-pick="2">Let me break something <small>soon</small></a></li><li><a href="#bail-out-the-sea" data-pick="4">Give me a ridiculous job <small>soon</small></a></li><li><a href="#ten-foot-drifts" data-pick="1">I want to tidy something</a></li><li><a href="#bigger-than-the-barn" data-pick="0">Make me enormous <small>soon</small></a></li><li><a href="#new-land-smell" data-pick="5">Let me make something <small>soon</small></a></li><li><a href="#the-long-way-round" data-pick="7">Something to listen to <small>soon</small></a></li></ul></div>
+  </div>
+  <div class="answer" id="answer">
+    <div class="ansdrum" aria-hidden="true"><div class="anscyl" data-first="1" style="--a:45deg"><b class="d-barn" style="--i:0">Bigger Than the Barn</b><b class="d-drifts" style="--i:1">Ten Foot Drifts</b><b class="d-friday" style="--i:2">Down by Friday</b><b class="d-starlings" style="--i:3">Ten Thousand Starlings</b><b class="d-sea" style="--i:4">Bail Out the Sea</b><b class="d-land" style="--i:5">New Land Smell</b><b class="d-breath" style="--i:6">One Good Breath</b><b class="d-round" style="--i:7">The Long Way Round</b></div></div>
+    <div class="anstext" aria-live="polite"><div data-ans="0" hidden><p><strong class="vh">Bigger Than the Barn. </strong>You start by stealing spoons. You finish by being the weather.</p><p class="ansgo"><span class="soon">Not out yet</span><a href="#bigger-than-the-barn">Have a look</a></p></div><div data-ans="1"><p><strong class="vh">Ten Foot Drifts. </strong>It is the pleasure of a clean edge, across an entire county.</p><p class="ansgo"><a class="play" href="https://nearbycoder.github.io/ten-foot-drifts/play/" aria-label="Play Ten Foot Drifts">Play</a><a href="#ten-foot-drifts">See it first</a></p></div><div data-ans="2" hidden><p><strong class="vh">Down by Friday. </strong>A crane, a ball and a tower that takes a moment to decide.</p><p class="ansgo"><span class="soon">Not out yet</span><a href="#down-by-friday">Have a look</a></p></div><div data-ans="3" hidden><p><strong class="vh">Ten Thousand Starlings. </strong>An evening lasts a few minutes. Then everyone goes to roost.</p><p class="ansgo"><span class="soon">Not out yet</span><a href="#ten-thousand-starlings">Have a look</a></p></div><div data-ans="4" hidden><p><strong class="vh">Bail Out the Sea. </strong>Yes, all of it. Yes, with the bucket.</p><p class="ansgo"><span class="soon">Not out yet</span><a href="#bail-out-the-sea">Have a look</a></p></div><div data-ans="5" hidden><p><strong class="vh">New Land Smell. </strong>You draw the coast with lava, and people move in.</p><p class="ansgo"><span class="soon">Not out yet</span><a href="#new-land-smell">Have a look</a></p></div><div data-ans="6" hidden><p><strong class="vh">One Good Breath. </strong>You cannot fail. Every accident is a style that somebody wants.</p><p class="ansgo"><span class="soon">Not out yet</span><a href="#one-good-breath">Have a look</a></p></div><div data-ans="7" hidden><p><strong class="vh">The Long Way Round. </strong>Your old throws play the tune. You keep adding to it.</p><p class="ansgo"><span class="soon">Not out yet</span><a href="#the-long-way-round">Have a look</a></p></div></div>
+  </div>
+</section>
+
+<div id="games">
+<section class="game g-barn" id="bigger-than-the-barn" data-i="0" aria-labelledby="t-barn">
+  <div class="scene" aria-hidden="true"><svg class="shadow" viewBox="-500 -330 1000 660"><path d="M0-250C14-262 26-246 24-226 22-206 14-196 16-176 20-150 40-140 60-142 120-160 190-226 262-238 330-248 420-214 490-140 440-142 408-120 392-84 352-104 316-92 296-52 258-78 214-66 190-22 160-44 118-38 96 2 80-6 62 0 52 18 44 70 34 118 20 168 14 206 20 244 44 282 22 276 8 290 0 318-8 290-22 276-44 282-20 244-14 206-20 168-34 118-44 70-52 18-62 0-80-6-96 2-118-38-160-44-190-22-214-66-258-78-296-52-316-92-352-104-392-84-408-120-440-142-490-140-420-214-330-248-262-238-190-226-120-160-60-142-40-140-20-150-16-176-14-196-22-206-24-226-26-246-14-262 0-250Z"/></svg></div>
+  <div class="plate">
+    <h2 id="t-barn"><span>Bigger Than</span> <span>the Barn</span></h2>
+    <div class="hook"><p class="premise">You are a dragon the size of a chicken, and everything you steal makes you bigger.</p>
+      <p class="soon">Not out yet. It is being finished now.</p></div>
+    <figure class="screen" data-still>
+      <img src="media/bigger-than-the-barn-1920.63596e.webp" srcset="media/bigger-than-the-barn-640.801216.webp 640w, media/bigger-than-the-barn-1280.1f0ada.webp 1280w, media/bigger-than-the-barn-1920.63596e.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" width="1600" height="900" alt="Bigger Than the Barn" loading="lazy" decoding="async">
+      
+    </figure>
+    <div class="own"><p class="links"> <a href="https://github.com/nearbycoder/bigger-than-the-barn" aria-label="Source code of Bigger Than the Barn">See it being made</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Your size, in chickens","from":1,"to":1000,"log":true}'>
+      <span class="glabel">Your size, in chickens</span>
+      <span class="gval"><span class="gnum">1,000</span></span>
+    </div>
+    <div class="info">
+      <p>One valley, never swapped out. The barn that towers over you on the first morning is somewhere to sit by the afternoon.</p>
+      <dl><div><dt>You</dt><dd>swoop and grab</dd></div><div><dt>It is</dt><dd>3D, open world</dd></div><div><dt>It takes</dt><dd>3 to 5 hours, with an ending</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="game g-drifts" id="ten-foot-drifts" data-i="1" aria-labelledby="t-drifts">
+  <div class="scene" aria-hidden="true"><div class="road"><span>keep clear</span></div><div class="cover"></div><div class="blade"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="plate">
+    <h2 id="t-drifts"><span>Ten Foot Drifts</span></h2>
+    <div class="hook"><p class="premise">It snowed for ninety days, and you have the only working snowplough.</p>
+      <a class="play" href="https://nearbycoder.github.io/ten-foot-drifts/play/" aria-label="Play Ten Foot Drifts in your browser">Play</a></div>
+    <figure class="screen" data-still>
+      <img src="media/ten-foot-drifts-1920.603ceb.webp" srcset="media/ten-foot-drifts-640.67a612.webp 640w, media/ten-foot-drifts-1280.fe77bb.webp 1280w, media/ten-foot-drifts-1920.603ceb.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" width="1600" height="900" alt="Ten Foot Drifts" loading="lazy" decoding="async">
+      
+    </figure>
+    <div class="own"><p class="links"><a href="https://nearbycoder.github.io/ten-foot-drifts/">More about this game</a> <a href="https://github.com/nearbycoder/ten-foot-drifts" aria-label="Source code of Ten Foot Drifts">Source</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Days of snow to shift","from":90,"to":0}'>
+      <span class="glabel">Days of snow to shift</span>
+      <span class="gval"><span class="gnum">0</span></span>
+    </div>
+    <div class="info">
+      <p>A whole county is under there: roads, car roofs, a bandstand. What you clear stays clear, and the lights come back on behind you.</p>
+      <dl><div><dt>You</dt><dd>plough</dd></div><div><dt>It is</dt><dd>3D, open world</dd></div><div><dt>It takes</dt><dd>3 to 4 hours to the ending, then endless</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="game g-friday bare" id="down-by-friday" data-i="2" aria-labelledby="t-friday">
+  <div class="scene" aria-hidden="true"><div class="week"><span style="--d:0">Mon</span><span style="--d:1">Tue</span><span style="--d:2">Wed</span><span style="--d:3">Thu</span><span style="--d:4">Fri</span></div><div class="crane"><b></b></div></div>
+  <div class="plate">
+    <h2 id="t-friday"><span>Down</span> <span>by</span> <span>Friday</span></h2>
+    <div class="hook"><p class="premise">The building has to be down by Friday. You have one crane and a very heavy ball.</p>
+      <p class="soon">Not out yet. It is being finished now.</p></div>
+    
+    <div class="own"><p class="links"> <a href="https://github.com/nearbycoder/down-by-friday" aria-label="Source code of Down by Friday">See it being made</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Storeys to bring down","from":1,"to":100}'>
+      <span class="glabel">Storeys to bring down</span>
+      <span class="gval"><span class="gnum">100</span></span>
+    </div>
+    <div class="info">
+      <p>Read the building, take out the right wall, and the rest does itself. Miss Friday and nothing is lost, but Monday is different.</p>
+      <dl><div><dt>You</dt><dd>swing</dd></div><div><dt>It is</dt><dd>2D physics, in levels</dd></div><div><dt>It takes</dt><dd>3 to 5 hours, with an ending</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="game g-starlings" id="ten-thousand-starlings" data-i="3" aria-labelledby="t-starlings">
+  <div class="scene" aria-hidden="true"><div class="marsh"></div><div class="sun"></div><canvas data-scene="flock"></canvas><svg class="reeds" viewBox="0 0 1600 160" preserveAspectRatio="none"><path d="M0 160V120L0 121L0 57L7 127L9 121L15 94L16 118L18 127L30 76L25 123L27 118L25 56L34 129L36 127L47 65L43 127L45 124L39 74L52 122L54 124L56 26L61 124L63 119L73 85L70 119L72 125L71 56L79 124L81 118L76 17L88 120L90 120L96 85L97 127L99 127L110 82L106 121L108 129L105 16L115 123L117 122L118 110L124 127L126 124L128 68L133 127L135 127L130 60L142 128L144 121L149 118L151 129L153 128L149 63L160 119L162 128L157 56L169 120L171 127L180 95L178 122L180 121L173 64L187 124L189 122L186 86L196 118L198 126L201 95L205 122L207 126L205 113L214 121L216 123L221 63L223 121L225 120L221 113L232 119L234 121L236 75L241 128L243 127L248 79L250 118L252 129L258 118L259 123L261 122L266 81L268 119L270 118L268 117L277 128L279 129L293 100L286 122L288 121L286 81L295 119L297 119L299 50L304 119L306 127L313 51L313 127L315 119L308 93L322 129L324 120L338 53L331 120L333 125L329 75L340 121L342 124L352 81L349 127L351 129L356 111L358 129L360 125L367 99L367 126L369 121L371 71L376 128L378 122L385 58L385 122L387 124L398 51L394 118L396 125L396 108L403 128L405 119L414 113L412 120L414 128L424 69L421 121L423 120L421 66L430 122L432 127L446 66L439 121L441 125L437 82L448 127L450 124L445 87L457 126L459 128L459 90L466 120L468 121L477 119L475 121L477 126L487 74L484 120L486 121L480 76L493 126L495 129L497 55L502 124L504 121L501 99L511 127L513 127L514 80L520 121L522 125L532 112L529 120L531 129L533 92L538 127L540 129L540 94L547 122L549 122L546 117L556 124L558 122L561 52L565 121L567 120L578 95L574 124L576 125L584 65L583 129L585 125L589 70L592 127L594 122L596 80L601 123L603 122L610 52L610 121L612 129L608 110L619 126L621 128L635 81L628 122L630 120L639 107L637 129L639 123L636 72L646 128L648 122L649 69L655 121L657 118L670 75L664 124L666 124L668 61L673 124L675 121L679 50L682 129L684 128L682 50L691 121L693 125L707 88L700 127L702 128L710 53L709 118L711 128L710 56L718 118L720 129L726 106L727 126L729 122L722 109L736 127L738 125L745 112L745 126L747 129L751 67L754 121L756 123L767 51L763 124L765 126L769 53L772 119L774 121L773 102L781 127L783 124L793 84L790 123L792 119L802 108L799 119L801 119L795 70L808 118L810 123L816 56L817 123L819 126L829 89L826 125L828 125L839 51L835 118L837 121L847 103L844 128L846 125L856 58L853 118L855 118L859 89L862 121L864 129L872 63L871 129L873 120L867 70L880 118L882 124L882 83L889 123L891 122L887 97L898 125L900 122L901 55L907 129L909 128L910 118L916 120L918 123L913 99L925 126L927 128L926 65L934 121L936 129L938 107L943 122L945 127L939 100L952 129L954 129L951 58L961 124L963 127L966 87L970 118L972 118L979 73L979 125L981 121L984 110L988 125L990 127L983 56L997 120L999 123L1011 72L1006 121L1008 122L1017 56L1015 121L1017 122L1012 103L1024 127L1026 125L1032 116L1033 129L1035 123L1037 75L1042 121L1044 118L1044 59L1051 118L1053 125L1062 62L1060 119L1062 123L1057 108L1069 122L1071 120L1076 25L1078 125L1080 125L1074 62L1087 129L1089 124L1101 78L1096 124L1098 119L1101 116L1105 123L1107 118L1104 56L1114 124L1116 128L1125 99L1123 120L1125 125L1118 116L1132 118L1134 126L1139 98L1141 118L1143 120L1136 63L1150 125L1152 125L1161 52L1159 128L1161 121L1160 92L1168 119L1170 129L1170 63L1177 124L1179 122L1173 67L1186 126L1188 119L1186 69L1195 123L1197 125L1203 62L1204 121L1206 127L1217 108L1213 121L1215 124L1217 18L1222 118L1224 129L1230 52L1231 123L1233 127L1242 69L1240 124L1242 120L1236 39L1249 123L1251 121L1258 96L1258 129L1260 120L1255 87L1267 125L1269 129L1279 110L1276 124L1278 120L1271 100L1285 119L1287 129L1282 71L1294 124L1296 124L1289 117L1303 121L1305 128L1299 97L1312 125L1314 119L1321 91L1321 120L1323 129L1321 116L1330 126L1332 125L1343 114L1339 125L1341 122L1339 85L1348 128L1350 122L1353 116L1357 125L1359 119L1365 102L1366 127L1368 120L1377 104L1375 129L1377 122L1370 110L1384 119L1386 118L1395 97L1393 120L1395 123L1391 104L1402 125L1404 127L1406 22L1411 119L1413 118L1420 106L1420 121L1422 127L1417 77L1429 129L1431 118L1438 51L1438 124L1440 128L1437 63L1447 120L1449 126L1450 115L1456 118L1458 128L1453 75L1465 119L1467 120L1476 76L1474 121L1476 119L1469 105L1483 128L1485 119L1491 84L1492 120L1494 119L1508 89L1501 128L1503 118L1514 63L1510 122L1512 122L1517 58L1519 122L1521 129L1516 92L1528 119L1530 127L1530 118L1537 126L1539 123L1549 84L1546 120L1548 119L1551 68L1555 124L1557 118L1550 20L1564 128L1566 127L1570 81L1573 129L1575 129L1575 69L1582 125L1584 125L1592 51L1591 119L1593 126L1600 75L1600 122L1600 120V160Z"/></svg></div>
+  <div class="plate">
+    <h2 id="t-starlings"><span>Ten Thousand</span> <span>Starlings</span></h2>
+    <div class="hook"><p class="premise">You are one starling at dusk. By the end, there are ten thousand of you.</p>
+      <p class="soon">Not out yet. It is being finished now.</p></div>
+    <figure class="screen" data-still>
+      <img src="media/ten-thousand-starlings-1920.d74427.webp" srcset="media/ten-thousand-starlings-640.418987.webp 640w, media/ten-thousand-starlings-1280.fe6559.webp 1280w, media/ten-thousand-starlings-1920.d74427.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" width="1600" height="900" alt="Ten Thousand Starlings" loading="lazy" decoding="async">
+      
+    </figure>
+    <div class="own"><p class="links"> <a href="https://github.com/nearbycoder/ten-thousand-starlings" aria-label="Source code of Ten Thousand Starlings">See it being made</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Birds","from":1,"to":10000,"log":true}'>
+      <span class="glabel">Birds</span>
+      <span class="gval"><span class="gnum">10,000</span></span>
+    </div>
+    <div class="info">
+      <p>Your finger is a thought the flock follows. Move slowly and it pools, flick and it whips, circle and it blooms.</p>
+      <dl><div><dt>You</dt><dd>lead a flock</dd></div><div><dt>It is</dt><dd>2D, painted sky</dd></div><div><dt>It takes</dt><dd>A few hours, with an ending</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="game g-sea bare" id="bail-out-the-sea" data-i="4" aria-labelledby="t-sea">
+  <div class="scene" aria-hidden="true"><div class="marks"><span style="--m:0">surface</span><span style="--m:1">100 m</span><span style="--m:2">200 m</span><span style="--m:3">300 m</span><span style="--m:4">400 m</span><span style="--m:5">500 m</span><span style="--m:6">600 m</span><span style="--m:7">700 m</span><span style="--m:8">800 m</span><span style="--m:9">900 m</span><span style="--m:10">1000 m</span></div><div class="water"><svg viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V26C100 6 200 6 300 26S500 46 600 26 800 6 900 26 1100 46 1200 26 1400 6 1600 26V60Z"/></svg></div></div>
+  <div class="plate">
+    <h2 id="t-sea"><span>Bail Out</span> <span>the Sea</span></h2>
+    <div class="hook"><p class="premise">The sea is 1,000 metres deep. You have a bucket.</p>
+      <p class="soon">Not out yet. It is being finished now.</p></div>
+    
+    <div class="own"><p class="links"> <a href="https://github.com/nearbycoder/bail-out-the-sea" aria-label="Source code of Bail Out the Sea">See it being made</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Metres of sea left","from":1000,"to":0}'>
+      <span class="glabel">Metres of sea left</span>
+      <span class="gval"><span class="gnum">0</span></span>
+    </div>
+    <div class="info">
+      <p>There is a drowned city down there. A weathervane sticks out. Every metre you throw over the wall uncovers something else.</p>
+      <dl><div><dt>You</dt><dd>scoop and fling</dd></div><div><dt>It is</dt><dd>3D, a world that drains</dd></div><div><dt>It takes</dt><dd>About 3 to 5 hours to the ending, then endless</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="game g-land bare" id="new-land-smell" data-i="5" aria-labelledby="t-land">
+  <div class="scene" aria-hidden="true"><div class="isle"><svg viewBox="0 0 1000 800" style="--l:0" class="sea"><path fill="#0E5561" d="M1079 400L1068 440L1041 476L999 507L947 530L896 548L852 563L820 579L797 599L778 623L758 646L732 666L703 681L672 695L640 709L609 725L575 742L539 755L500 762L461 760L422 753L385 744L346 739L303 738L256 738L207 735L161 723L124 701L98 670L81 635L68 600L55 566L42 533L31 501L25 467L26 433L31 400L35 367L34 334L27 299L20 260L20 221L33 184L63 155L105 135L153 123L201 115L245 108L285 101L322 95L360 92L397 93L433 96L467 99L500 97L534 89L571 78L611 69L651 67L689 76L723 91L755 109L789 125L829 137L875 148L924 162L971 182L1009 210L1038 243L1057 281L1070 320L1078 360Z"/></svg><svg viewBox="0 0 1000 800" style="--l:1" class="sea"><path fill="#12717A" d="M1032 398L1022 435L997 468L959 496L911 518L864 534L824 547L794 563L773 581L756 603L737 624L714 642L687 657L658 669L629 682L600 697L569 712L536 725L500 731L464 729L429 722L394 714L358 709L319 708L276 709L230 706L189 695L155 674L131 646L115 614L103 581L91 550L79 521L69 490L63 460L64 429L69 398L72 368L71 338L65 305L59 270L58 233L71 200L98 173L137 154L181 143L225 136L265 130L302 124L337 118L371 115L405 116L439 119L470 121L500 119L531 112L565 102L602 93L639 92L674 100L705 114L734 130L765 145L802 156L845 167L890 179L933 198L968 223L994 254L1012 288L1024 324L1032 361Z"/></svg><svg viewBox="0 0 1000 800" style="--l:2" class="sea"><path fill="#2B8F8C" d="M985 396L976 429L953 460L918 486L875 505L832 520L795 532L768 546L749 563L733 583L716 602L695 619L670 632L644 643L618 655L591 668L563 682L533 694L500 700L467 698L435 692L403 684L371 680L335 679L295 680L254 677L216 667L185 648L163 622L149 593L138 563L127 535L116 508L107 480L102 452L102 424L106 396L110 369L109 341L104 311L98 279L97 246L109 215L133 191L169 174L209 163L249 157L286 152L319 146L351 140L382 138L414 138L444 142L472 144L500 142L529 135L560 126L593 118L627 117L659 124L687 137L714 152L742 165L776 176L814 185L856 197L895 214L927 237L951 265L967 296L978 329L985 362Z"/></svg><svg viewBox="0 0 1000 800" style="--l:3" class="rock"><path fill="#171312" d="M839 394L858 419L873 447L880 475L875 503L860 528L841 552L823 575L806 599L790 626L772 653L747 676L715 692L678 699L639 699L601 694L565 688L531 682L500 674L471 662L444 646L421 629L400 613L378 603L352 599L321 598L287 597L254 591L226 578L207 558L194 535L185 511L177 488L168 465L161 442L158 418L160 394L167 371L174 348L178 325L177 300L174 273L175 244L182 216L200 193L226 175L256 161L285 149L313 135L340 119L367 102L398 88L431 79L465 76L500 77L534 80L568 84L602 90L633 101L660 119L679 146L690 177L694 209L696 237L702 258L714 274L731 287L751 300L770 315L787 333L802 351L820 372Z"/></svg><svg viewBox="0 0 1000 800" style="--l:4" class="rock"><path fill="#2C2521" d="M810 392L828 415L842 440L848 467L843 492L830 515L813 536L795 558L780 580L766 605L749 629L726 650L697 665L663 671L627 671L592 667L559 661L529 656L500 648L473 637L449 623L428 607L409 593L388 583L365 580L336 579L305 578L275 572L249 560L231 542L220 521L212 500L204 478L196 457L190 436L187 414L189 392L195 371L202 350L205 329L205 306L202 281L202 254L209 229L225 208L249 191L276 179L303 167L329 155L353 140L379 125L406 112L436 104L468 101L500 102L531 105L563 108L593 113L622 123L647 140L664 165L674 194L677 223L680 248L685 268L696 282L712 294L730 306L747 320L762 336L777 353L793 372Z"/><clipPath id="k4"><path d="M810 392L828 415L842 440L848 467L843 492L830 515L813 536L795 558L780 580L766 605L749 629L726 650L697 665L663 671L627 671L592 667L559 661L529 656L500 648L473 637L449 623L428 607L409 593L388 583L365 580L336 579L305 578L275 572L249 560L231 542L220 521L212 500L204 478L196 457L190 436L187 414L189 392L195 371L202 350L205 329L205 306L202 281L202 254L209 229L225 208L249 191L276 179L303 167L329 155L353 140L379 125L406 112L436 104L468 101L500 102L531 105L563 108L593 113L622 123L647 140L664 165L674 194L677 223L680 248L685 268L696 282L712 294L730 306L747 320L762 336L777 353L793 372Z"/></clipPath><g clip-path="url(#k4)" fill="none" stroke-linecap="round"><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#8E2408" stroke-width="30"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FF5A1C" stroke-width="19"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FFC24A" stroke-width="7"/></g></svg><svg viewBox="0 0 1000 800" style="--l:5" class="rock"><path fill="#3F4D28" d="M782 390L798 411L811 434L816 458L811 481L800 502L784 521L768 540L754 561L741 583L726 605L705 624L679 638L648 643L615 643L584 640L554 635L526 629L500 622L476 613L454 600L435 585L417 572L399 564L377 560L351 560L323 559L295 554L272 543L256 527L246 507L238 488L231 468L224 449L218 430L216 410L217 390L223 371L229 352L232 333L232 312L229 289L229 265L236 242L251 223L272 208L297 196L322 186L345 175L367 161L390 148L415 136L442 128L471 126L500 127L529 129L557 132L585 137L611 146L633 162L649 184L658 210L661 236L663 259L668 277L678 290L692 301L709 312L724 325L738 339L751 355L766 371Z"/><clipPath id="k5"><path d="M782 390L798 411L811 434L816 458L811 481L800 502L784 521L768 540L754 561L741 583L726 605L705 624L679 638L648 643L615 643L584 640L554 635L526 629L500 622L476 613L454 600L435 585L417 572L399 564L377 560L351 560L323 559L295 554L272 543L256 527L246 507L238 488L231 468L224 449L218 430L216 410L217 390L223 371L229 352L232 333L232 312L229 289L229 265L236 242L251 223L272 208L297 196L322 186L345 175L367 161L390 148L415 136L442 128L471 126L500 127L529 129L557 132L585 137L611 146L633 162L649 184L658 210L661 236L663 259L668 277L678 290L692 301L709 312L724 325L738 339L751 355L766 371Z"/></clipPath><g clip-path="url(#k5)" fill="none" stroke-linecap="round"><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#8E2408" stroke-width="30"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FF5A1C" stroke-width="19"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FFC24A" stroke-width="7"/></g></svg><svg viewBox="0 0 1000 800" style="--l:6" class="rock"><path fill="#587332" d="M732 388L746 405L756 424L760 444L757 463L747 480L734 496L721 512L710 529L699 547L686 565L669 581L647 592L622 597L595 597L569 594L544 590L522 585L500 580L480 572L462 561L446 549L432 538L416 531L399 528L377 528L354 527L331 523L312 514L299 501L290 485L284 468L279 452L273 437L268 421L265 404L267 388L272 372L277 356L279 341L279 324L277 305L277 285L282 266L294 250L312 238L332 228L353 220L372 211L390 200L409 188L430 178L452 172L476 170L500 171L524 173L547 176L570 180L591 187L610 200L623 218L630 240L633 261L635 280L639 295L647 306L659 315L672 324L685 334L696 346L707 359L719 373Z"/><clipPath id="k6"><path d="M732 388L746 405L756 424L760 444L757 463L747 480L734 496L721 512L710 529L699 547L686 565L669 581L647 592L622 597L595 597L569 594L544 590L522 585L500 580L480 572L462 561L446 549L432 538L416 531L399 528L377 528L354 527L331 523L312 514L299 501L290 485L284 468L279 452L273 437L268 421L265 404L267 388L272 372L277 356L279 341L279 324L277 305L277 285L282 266L294 250L312 238L332 228L353 220L372 211L390 200L409 188L430 178L452 172L476 170L500 171L524 173L547 176L570 180L591 187L610 200L623 218L630 240L633 261L635 280L639 295L647 306L659 315L672 324L685 334L696 346L707 359L719 373Z"/></clipPath><g clip-path="url(#k6)" fill="none" stroke-linecap="round"><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#8E2408" stroke-width="30"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FF5A1C" stroke-width="19"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FFC24A" stroke-width="7"/></g></svg><svg viewBox="0 0 1000 800" style="--l:7" class="rock"><path fill="#7A9A3E" d="M681 386L691 399L699 414L703 429L700 444L692 458L682 470L672 482L663 496L655 510L645 524L632 536L615 545L595 549L574 549L554 546L535 543L517 540L500 535L484 529L470 521L458 511L447 503L435 498L421 495L405 495L386 494L369 491L354 484L343 474L337 461L332 449L328 436L323 424L319 412L317 399L319 386L322 374L326 361L328 349L328 336L326 321L326 306L330 291L340 279L354 269L370 262L385 255L400 248L414 239L429 230L445 223L463 218L481 216L500 217L518 219L536 221L554 224L571 229L585 239L596 254L601 270L603 287L605 302L608 314L614 322L624 329L634 336L644 344L653 353L661 363L671 374Z"/><clipPath id="k7"><path d="M681 386L691 399L699 414L703 429L700 444L692 458L682 470L672 482L663 496L655 510L645 524L632 536L615 545L595 549L574 549L554 546L535 543L517 540L500 535L484 529L470 521L458 511L447 503L435 498L421 495L405 495L386 494L369 491L354 484L343 474L337 461L332 449L328 436L323 424L319 412L317 399L319 386L322 374L326 361L328 349L328 336L326 321L326 306L330 291L340 279L354 269L370 262L385 255L400 248L414 239L429 230L445 223L463 218L481 216L500 217L518 219L536 221L554 224L571 229L585 239L596 254L601 270L603 287L605 302L608 314L614 322L624 329L634 336L644 344L653 353L661 363L671 374Z"/></clipPath><g clip-path="url(#k7)" fill="none" stroke-linecap="round"><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#8E2408" stroke-width="30"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FF5A1C" stroke-width="19"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FFC24A" stroke-width="7"/></g></svg><svg viewBox="0 0 1000 800" style="--l:8" class="rock"><path fill="#5D5344" d="M629 384L637 394L643 404L645 415L643 426L638 435L630 444L623 453L617 462L611 473L604 483L594 492L582 498L568 500L553 500L538 499L525 496L512 494L500 491L489 486L479 480L470 474L462 468L453 464L444 462L432 462L419 462L406 459L395 454L388 447L383 438L380 429L377 420L373 411L371 402L369 393L370 384L373 375L375 366L377 358L377 348L376 338L376 327L379 316L385 307L395 300L407 295L418 290L429 285L439 279L449 273L461 267L474 264L487 263L500 263L513 264L526 266L539 268L551 272L561 279L568 289L572 301L574 313L575 324L577 332L582 338L588 343L596 348L603 354L609 361L616 368L622 375Z"/><clipPath id="k8"><path d="M629 384L637 394L643 404L645 415L643 426L638 435L630 444L623 453L617 462L611 473L604 483L594 492L582 498L568 500L553 500L538 499L525 496L512 494L500 491L489 486L479 480L470 474L462 468L453 464L444 462L432 462L419 462L406 459L395 454L388 447L383 438L380 429L377 420L373 411L371 402L369 393L370 384L373 375L375 366L377 358L377 348L376 338L376 327L379 316L385 307L395 300L407 295L418 290L429 285L439 279L449 273L461 267L474 264L487 263L500 263L513 264L526 266L539 268L551 272L561 279L568 289L572 301L574 313L575 324L577 332L582 338L588 343L596 348L603 354L609 361L616 368L622 375Z"/></clipPath><g clip-path="url(#k8)" fill="none" stroke-linecap="round"><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#8E2408" stroke-width="30"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FF5A1C" stroke-width="19"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FFC24A" stroke-width="7"/></g></svg><svg viewBox="0 0 1000 800" style="--l:9" class="rock"><path fill="#40342E" d="M588 382L593 388L597 396L598 403L597 410L593 417L588 423L583 429L579 435L575 442L570 449L564 455L556 459L546 461L536 461L526 460L517 458L508 456L500 454L492 451L486 447L480 443L474 439L469 436L462 435L454 435L445 434L436 433L429 429L424 424L421 419L419 412L417 406L414 400L412 394L412 388L412 382L414 376L416 370L417 364L417 358L416 351L416 343L418 336L422 330L429 325L437 322L445 319L452 315L459 311L466 307L474 303L482 301L491 300L500 300L509 301L518 302L526 303L534 306L541 311L546 318L549 326L550 334L551 341L552 347L555 351L560 354L565 358L570 362L574 366L578 371L583 376Z"/><clipPath id="k9"><path d="M588 382L593 388L597 396L598 403L597 410L593 417L588 423L583 429L579 435L575 442L570 449L564 455L556 459L546 461L536 461L526 460L517 458L508 456L500 454L492 451L486 447L480 443L474 439L469 436L462 435L454 435L445 434L436 433L429 429L424 424L421 419L419 412L417 406L414 400L412 394L412 388L412 382L414 376L416 370L417 364L417 358L416 351L416 343L418 336L422 330L429 325L437 322L445 319L452 315L459 311L466 307L474 303L482 301L491 300L500 300L509 301L518 302L526 303L534 306L541 311L546 318L549 326L550 334L551 341L552 347L555 351L560 354L565 358L570 362L574 366L578 371L583 376Z"/></clipPath><g clip-path="url(#k9)" fill="none" stroke-linecap="round"><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#8E2408" stroke-width="30"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FF5A1C" stroke-width="19"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FFC24A" stroke-width="7"/></g></svg><svg viewBox="0 0 1000 800" style="--l:10" class="rock"><path fill="#2A1F1B" d="M557 380L560 384L563 389L564 394L563 398L561 403L558 407L554 410L552 415L549 419L546 424L542 428L536 430L530 431L523 431L517 431L511 430L505 429L500 427L495 425L491 423L487 420L483 417L479 415L475 415L470 414L464 414L459 413L454 411L451 408L448 404L447 400L446 396L444 392L443 388L442 384L443 380L444 376L445 372L446 368L446 364L445 360L445 355L446 350L449 346L454 343L459 341L464 339L469 336L473 334L478 331L483 328L488 327L494 326L500 327L506 327L512 328L517 329L522 331L527 334L530 338L532 343L533 349L533 354L534 357L536 360L539 362L542 364L546 367L548 370L551 373L554 376Z"/><clipPath id="k10"><path d="M557 380L560 384L563 389L564 394L563 398L561 403L558 407L554 410L552 415L549 419L546 424L542 428L536 430L530 431L523 431L517 431L511 430L505 429L500 427L495 425L491 423L487 420L483 417L479 415L475 415L470 414L464 414L459 413L454 411L451 408L448 404L447 400L446 396L444 392L443 388L442 384L443 380L444 376L445 372L446 368L446 364L445 360L445 355L446 350L449 346L454 343L459 341L464 339L469 336L473 334L478 331L483 328L488 327L494 326L500 327L506 327L512 328L517 329L522 331L527 334L530 338L532 343L533 349L533 354L534 357L536 360L539 362L542 364L546 367L548 370L551 373L554 376Z"/></clipPath><g clip-path="url(#k10)" fill="none" stroke-linecap="round"><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#8E2408" stroke-width="30"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FF5A1C" stroke-width="19"/><path d="M512 372C540 410 520 440 556 474 588 506 572 540 612 572 640 596 640 640 668 700M500 372C452 398 460 430 416 452 380 470 384 500 350 520" stroke="#FFC24A" stroke-width="7"/></g><ellipse cx="506" cy="376" rx="36" ry="27" fill="#FF5A1C"/><ellipse cx="506" cy="376" rx="22" ry="15" fill="#FFD36B"/></svg></div></div>
+  <div class="plate">
+    <h2 id="t-land"><span>New</span> <span>Land</span> <span>Smell</span></h2>
+    <div class="hook"><p class="premise">You are a volcano, it is your first day, and there is nothing here but sea.</p>
+      <p class="soon">Not out yet. It is being finished now.</p></div>
+    
+    <div class="own"><p class="links"> <a href="https://github.com/nearbycoder/new-land-smell" aria-label="Source code of New Land Smell">See it being made</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Your age, in days","from":1,"to":365000,"log":true}'>
+      <span class="glabel">Your age, in days</span>
+      <span class="gval"><span class="gnum">365,000</span></span>
+    </div>
+    <div class="info">
+      <p>Lava runs where the ground lets it, cools, and is yours for good. Then moss, then birds, then people with luggage.</p>
+      <dl><div><dt>You</dt><dd>erupt and steer lava</dd></div><div><dt>It is</dt><dd>3D, island diorama</dd></div><div><dt>It takes</dt><dd>About three hours to the ending</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="game g-breath" id="one-good-breath" data-i="6" aria-labelledby="t-breath">
+  <div class="scene" aria-hidden="true"><div class="pipe"></div></div>
+  <div class="plate">
+    <h2 id="t-breath"><span>One Good</span> <span>Breath</span></h2>
+    <div class="hook"><p class="premise">The moon fell down. You blow glass. Start small.</p>
+      <p class="soon">Not out yet. It is being finished now.</p></div>
+    <figure class="screen" data-still>
+      <img src="media/one-good-breath-1920.47a8dd.webp" srcset="media/one-good-breath-640.da49ee.webp 640w, media/one-good-breath-1280.421675.webp 1280w, media/one-good-breath-1920.47a8dd.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" width="1600" height="900" alt="One Good Breath" loading="lazy" decoding="async">
+      
+    </figure>
+    <div class="own"><p class="links"> <a href="https://github.com/nearbycoder/one-good-breath" aria-label="Source code of One Good Breath">See it being made</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Width of your glass","from":0.016,"to":60,"log":true,"metres":true}'>
+      <span class="glabel">Width of your glass</span>
+      <span class="gval"><span class="gnum">60 m</span></span>
+    </div>
+    <div class="info">
+      <p>Blow, keep it turning so it does not sag, let go when it looks right. Everything you make stays, and lights the village.</p>
+      <dl><div><dt>You</dt><dd>blow and turn glass</dd></div><div><dt>It is</dt><dd>3D, workshop close up</dd></div><div><dt>It takes</dt><dd>About 4 hours to the ending, then endless</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="game g-round" id="the-long-way-round" data-i="7" aria-labelledby="t-round">
+  <div class="scene" aria-hidden="true"><canvas data-scene="orrery"></canvas></div>
+  <div class="plate">
+    <h2 id="t-round"><span>The Long</span> <span>Way Round</span></h2>
+    <div class="hook"><p class="premise">Every comet you throw keeps going round forever, and pays you every time it comes home.</p>
+      <p class="soon">Not out yet. It is being finished now.</p></div>
+    <figure class="screen">
+      <img src="media/the-long-way-round-1920.676a2b.webp" srcset="media/the-long-way-round-640.fd5c7d.webp 640w, media/the-long-way-round-1280.f435e6.webp 1280w, media/the-long-way-round-1920.676a2b.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" width="1600" height="900" alt="The Long Way Round" loading="lazy" decoding="async">
+      <video data-src="media/the-long-way-round-loop.1753c1d9.mp4" src="media/the-long-way-round-loop.1753c1d9.mp4" muted loop playsinline preload="none" controls poster="media/the-long-way-round-1920.676a2b.webp" width="1280" height="720" aria-label="Silent gameplay clip of The Long Way Round"></video><button class="pause" type="button" hidden>Pause clip</button>
+    </figure>
+    <div class="own"><p class="links"> <a href="https://github.com/nearbycoder/the-long-way-round" aria-label="Source code of The Long Way Round">See it being made</a></p></div>
+    <div class="gauge" data-gauge='{"label":"Years until it comes back","from":1,"to":400,"log":true}'>
+      <span class="glabel">Years until it comes back</span>
+      <span class="gval"><span class="gnum">400</span></span>
+    </div>
+    <div class="info">
+      <p>Each world plays a note as a comet passes. Throw enough of them and the sky is a piece of music that only you have.</p>
+      <dl><div><dt>You</dt><dd>throw comets</dd></div><div><dt>It is</dt><dd>2D, brass orrery</dd></div><div><dt>It takes</dt><dd>3 to 4 hours to the ending, then endless</dd></div></dl>
+    </div>
+  </div>
+</section></div>
+
+<section class="bench making" id="making" aria-labelledby="t-making">
+  <h2 id="t-making">How they were made</h2>
+  <div class="mk-text">
+    <p>Eight games, made side by side. The rules, the shaders, the sounds and this page were written by Claude. Every model was built and lit in bloodshot, which makes 3D out of code, and every game runs in Unity 7.</p>
+    <p>No asset packs and no image generators. Twelve techniques run through these games, the 2D ones included. Each pair below is the same camera in a finished scene, with one thing switched off and on.</p></div>
+  <div class="tech">
+    <ol class="tlist"><li><a href="#tech-1" data-tech="1"><b>01</b>Procedural noise</a></li><li><a href="#tech-2" data-tech="2"><b>02</b>Normal mapping</a></li><li><a href="#tech-3" data-tech="3"><b>03</b>Roughness map</a></li><li><a href="#tech-4" data-tech="4"><b>04</b>Ambient occlusion</a></li><li><a href="#tech-5" data-tech="5"><b>05</b>Soft shadows</a></li><li><a href="#tech-6" data-tech="6"><b>06</b>Subsurface scattering</a></li><li><a href="#tech-7" data-tech="7"><b>07</b>Planar reflection</a></li><li><a href="#tech-8" data-tech="8"><b>08</b>Water caustics</a></li><li><a href="#tech-9" data-tech="9"><b>09</b>Fresnel rim light</a></li><li><a href="#tech-10" data-tech="10"><b>10</b>Volumetric fog</a></li><li><a href="#tech-11" data-tech="11"><b>11</b>Emissive bloom</a></li><li><a href="#tech-12" data-tech="12"><b>12</b>ACES tone mapping</a></li></ol>
+    <div class="tstage">
+      <figure class="ba" id="tech-1" data-n="1">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-1-off-1280.0075ae.webp" srcset="media/tech-1-off-640.e1778b.webp 640w, media/tech-1-off-1280.0075ae.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Procedural noise off, in The Long Way Round">
+          <img class="on" src="media/tech-1-on-1280.f77567.webp" srcset="media/tech-1-on-640.a51963.webp 640w, media/tech-1-on-1280.f77567.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Procedural noise on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Procedural noise</strong> Grain, stains and wobble, made by arithmetic, so no surface is one flat colour. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-2" data-n="2">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-2-off-1280.01b790.webp" srcset="media/tech-2-off-640.904429.webp 640w, media/tech-2-off-1280.01b790.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Normal mapping off, in The Long Way Round">
+          <img class="on" src="media/tech-2-on-1280.4781b2.webp" srcset="media/tech-2-on-640.b8c3f6.webp 640w, media/tech-2-on-1280.4781b2.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Normal mapping on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Normal mapping</strong> Cracks and bumps that catch the light but add no geometry. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-3" data-n="3">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-3-off-1280.784ae9.webp" srcset="media/tech-3-off-640.9af4a3.webp 640w, media/tech-3-off-1280.784ae9.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Roughness map off, in The Long Way Round">
+          <img class="on" src="media/tech-3-on-1280.c07566.webp" srcset="media/tech-3-on-640.f33ae4.webp 640w, media/tech-3-on-1280.c07566.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Roughness map on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Roughness map</strong> Worn metal shines where hands have been and stays dull where they have not. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-4" data-n="4">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-4-off-1280.a6d60d.webp" srcset="media/tech-4-off-640.4b5fde.webp 640w, media/tech-4-off-1280.a6d60d.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Ambient occlusion off, in The Long Way Round">
+          <img class="on" src="media/tech-4-on-1280.c68028.webp" srcset="media/tech-4-on-640.e56a95.webp 640w, media/tech-4-on-1280.c68028.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Ambient occlusion on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Ambient occlusion</strong> Corners and crevices go dark, so things sit on the ground instead of over it. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-5" data-n="5">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-5-off-1280.df3afb.webp" srcset="media/tech-5-off-640.6bed49.webp 640w, media/tech-5-off-1280.df3afb.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Soft shadows off, in The Long Way Round">
+          <img class="on" src="media/tech-5-on-1280.9f5a25.webp" srcset="media/tech-5-on-640.43782e.webp 640w, media/tech-5-on-1280.9f5a25.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Soft shadows on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Soft shadows</strong> Sharp where an object touches the ground, softer the further the shadow falls. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-6" data-n="6">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-6-off-1280.1d0e8c.webp" srcset="media/tech-6-off-640.50fd93.webp 640w, media/tech-6-off-1280.1d0e8c.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Subsurface scattering off, in The Long Way Round">
+          <img class="on" src="media/tech-6-on-1280.7f836b.webp" srcset="media/tech-6-on-640.57e9bd.webp 640w, media/tech-6-on-1280.7f836b.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Subsurface scattering on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Subsurface scattering</strong> Light goes into wings, snow, leaves and wax, and comes out warmer. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-7" data-n="7">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-7-off-1280.684db0.webp" srcset="media/tech-7-off-640.998156.webp 640w, media/tech-7-off-1280.684db0.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Planar reflection off, in The Long Way Round">
+          <img class="on" src="media/tech-7-on-1280.c14c61.webp" srcset="media/tech-7-on-640.eafae0.webp 640w, media/tech-7-on-1280.c14c61.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Planar reflection on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Planar reflection</strong> The whole scene drawn a second time, upside down, in the water. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-8" data-n="8">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-8-off-1280.84b19f.webp" srcset="media/tech-8-off-640.f1d894.webp 640w, media/tech-8-off-1280.84b19f.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Water caustics off, in The Long Way Round">
+          <img class="on" src="media/tech-8-on-1280.ea5d0e.webp" srcset="media/tech-8-on-640.9b0d97.webp 640w, media/tech-8-on-1280.ea5d0e.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Water caustics on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Water caustics</strong> The bright moving net that light throws through water and glass. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-9" data-n="9">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-9-off-1280.50c663.webp" srcset="media/tech-9-off-640.ccf864.webp 640w, media/tech-9-off-1280.50c663.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Fresnel rim light off, in The Long Way Round">
+          <img class="on" src="media/tech-9-on-1280.0df09e.webp" srcset="media/tech-9-on-640.68b618.webp 640w, media/tech-9-on-1280.0df09e.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Fresnel rim light on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Fresnel rim light</strong> Edges turned away from you catch more light, which lifts the hero off the background. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-10" data-n="10">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-10-off-1280.2c4cc5.webp" srcset="media/tech-10-off-640.2dbb0a.webp 640w, media/tech-10-off-1280.2c4cc5.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Volumetric fog off, in The Long Way Round">
+          <img class="on" src="media/tech-10-on-1280.59d67b.webp" srcset="media/tech-10-on-640.604c3f.webp 640w, media/tech-10-on-1280.59d67b.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Volumetric fog on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Volumetric fog</strong> Air you can see, so far away looks far away and light has a shape. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-11" data-n="11">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-11-off-1280.5af3ae.webp" srcset="media/tech-11-off-640.3d57ee.webp 640w, media/tech-11-off-1280.5af3ae.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Emissive bloom off, in The Long Way Round">
+          <img class="on" src="media/tech-11-on-1280.65a37b.webp" srcset="media/tech-11-on-640.dd2b1e.webp 640w, media/tech-11-on-1280.65a37b.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Emissive bloom on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>Emissive bloom</strong> Lava, lamps and embers spill a little light past their own edges. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure>
+      <figure class="ba" id="tech-12" data-n="12">
+        <div class="ba-pics">
+          <img class="off" src="media/tech-12-off-1280.29cbaf.webp" srcset="media/tech-12-off-640.5fba78.webp 640w, media/tech-12-off-1280.29cbaf.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="ACES tone mapping off, in The Long Way Round">
+          <img class="on" src="media/tech-12-on-1280.6fcea1.webp" srcset="media/tech-12-on-640.39a6c6.webp 640w, media/tech-12-on-1280.6fcea1.webp 1280w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="ACES tone mapping on, in The Long Way Round">
+          <span class="tag tag-off" aria-hidden="true">Off</span><span class="tag tag-on" aria-hidden="true">On</span>
+        </div>
+        <figcaption><strong>ACES tone mapping</strong> The film curve: bright light rolls off gently instead of clipping to white. <a href="#the-long-way-round">The Long Way Round</a></figcaption>
+      </figure></div>
+  </div>
+</section>
+
+<section class="bench open" id="downloads" aria-labelledby="t-open">
+  <h2 id="t-open">Downloads</h2>
+  <p class="ios">On an iPhone or iPad, play in the browser: there is no download.</p>
+  <ul class="shelf"><li class="d-barn"><h3><a href="#bigger-than-the-barn">Bigger Than the Barn</a></h3><p>Not out yet</p></li><li class="d-drifts"><h3><a href="#ten-foot-drifts">Ten Foot Drifts</a></h3><a class="shplay" href="https://nearbycoder.github.io/ten-foot-drifts/play/" aria-label="Play Ten Foot Drifts in your browser">Play</a><p>Downloads are on their way</p></li><li class="d-friday"><h3><a href="#down-by-friday">Down by Friday</a></h3><p>Not out yet</p></li><li class="d-starlings"><h3><a href="#ten-thousand-starlings">Ten Thousand Starlings</a></h3><p>Not out yet</p></li><li class="d-sea"><h3><a href="#bail-out-the-sea">Bail Out the Sea</a></h3><p>Not out yet</p></li><li class="d-land"><h3><a href="#new-land-smell">New Land Smell</a></h3><p>Not out yet</p></li><li class="d-breath"><h3><a href="#one-good-breath">One Good Breath</a></h3><p>Not out yet</p></li><li class="d-round"><h3><a href="#the-long-way-round">The Long Way Round</a></h3><p>Not out yet</p></li></ul>
+  <h3 class="opening" id="opening">Opening one</h3>
+  <p class="open-lede">These games have no paid certificate, so Windows and Mac stop you the first time you open one. It takes a minute, once per game. If you would rather not, the browser version is the same game.</p>
+  <div class="oses">
+    <section data-os="windows"><h3>Windows</h3><ol><li>Unzip the whole folder first.</li><li>Open the program named after the game. A blue box says Windows protected your PC.</li><li>Choose <b>More info</b>, then <b>Run anyway</b>.</li></ol></section>
+    <section data-os="mac"><h3>Mac</h3><ol><li>Unzip, then open the app. macOS refuses. Choose <b>Done</b>, not Move to Trash.</li><li>Go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and scroll down.</li><li>Choose <b>Open Anyway</b>, and give your password if it asks.</li></ol><p>Needs a Mac with Apple silicon (M1 or later).</p></section>
+    <section data-os="linux"><h3>Linux</h3><ol><li>Unzip the folder.</li><li>If it will not start, mark the program as executable: <code>chmod +x</code> and its name.</li><li>Run it.</li></ol><p>For 64-bit Intel and AMD.</p></section>
+    <section data-os="android"><h3>Android</h3><ol><li>Open the .apk from your downloads.</li><li>Allow your browser or file app to install unknown apps when it asks.</li><li>Go back and choose <b>Install</b>.</li></ol><p>For 64-bit ARM phones and tablets, which is nearly all of them. If yours still refuses, play in the browser.</p></section>
+  </div>
+  
+</section>
+</main>
+<footer class="bench foot">
+  <h2>Credits</h2>
+  <div class="cred">
+    <p>Made by <a href="https://github.com/nearbycoder">nearbycoder</a>. Code, models and sound were made with <a href="https://claude.com/claude-code">Claude</a> and <a href="https://github.com/anomalyco/bloodshot">bloodshot</a>. The games run in Unity 7.</p>
+    <p>Set in Anybody by Tyler Finck and Atkinson Hyperlegible Next by the Braille Institute, both under the <a href="fonts/OFL-anybody.txt">SIL Open Font</a> <a href="fonts/OFL-atkinson-next.txt">Licence</a>. The games and this page are MIT licensed, and <a href="https://github.com/nearbycoder/numbers-go-up">the source is here</a>.</p>
+    <p>No ads, no purchases, no accounts, no tracking. The number at the top is kept in your browser and goes nowhere.</p>
+  </div>
+  <a class="upup" href="#top">Go up</a>
+</footer>
+</body>
+</html>
