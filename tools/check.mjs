@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Opens the built site in headless Chrome and looks for trouble.
 //   node tools/check.mjs [dist-dev] [--widths 360,768] [--quick] [--no-links] [--only slug]
-// Saves screenshots of every section in shots/<width>/. Exit code 1 if anything failed.
+// Saves screenshots of every section in shots/<build>/<width>/. Exit code 1 if anything failed.
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -15,7 +15,7 @@ const args = process.argv.slice(2), opt = n => { const i = args.indexOf(n); retu
 const dir = path.resolve(ROOT, args[0] && !args[0].startsWith('--') ? args[0] : 'dist'), DEV = dir.endsWith('dist-dev');
 const SIZES = { 360: 780, 768: 1024, 1440: 900, 2560: 1440 };
 const widths = (opt('--widths') || Object.keys(SIZES).join(',')).split(',').map(Number), only = opt('--only');
-const SHOTS = path.join(ROOT, 'shots'), fails = [], warns = [];
+const SHOTS = path.join(ROOT, 'shots', path.basename(dir)), fails = [], warns = [];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 if (!existsSync(path.join(dir, 'index.html'))) { console.error(`No build in ${dir}. Run node tools/build.mjs first.`); process.exit(1); }
 
@@ -34,6 +34,7 @@ const ORIGIN = `http://127.0.0.1:${srv.address().port}`, URL_ = ORIGIN + BASE;
 
 const prof = await fs.mkdtemp(path.join(os.tmpdir(), 'ngu-chrome-'));
 const chrome = spawn('google-chrome-stable', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', '--renderer-process-limit=2', '--mute-audio', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+process.on('exit', () => chrome.kill('SIGKILL')); for (const g of ['SIGTERM', 'SIGINT']) process.on(g, () => process.exit(1));
 const wsUrl = await new Promise((ok, no) => { let t = ''; chrome.stderr.on('data', d => { t += d; const m = /ws:\/\/\S+/.exec(t); if (m) ok(m[0]); }); setTimeout(() => no(new Error('Chrome did not start: ' + t.slice(-400))), 20000).unref(); });
 const ws = new WebSocket(wsUrl); await new Promise(r => { ws.onopen = r; });
 let id = 0; const pend = new Map(), hear = new Set();
@@ -105,7 +106,7 @@ try {
     t = await open(1440, 900, { label: 'damaged save' }); await t.ev(`localStorage.clear()`); await t.close();
     console.log(`toy: ${a} by keyboard, ${b} by pointer, saved`);
     // without JavaScript, and with reduced motion
-    for (const [n, o] of [['nojs', { js: false }], ['reduced', { reduced: true }]]) { t = await open(1440, 900, { ...o, label: n }); await t.shot(path.join(SHOTS, `${n}-hero.jpg`)); if (o.reduced) { await t.ev(`scrollTo({top:document.querySelector('#ten-thousand-starlings').offsetTop+300,behavior:'instant'})`); await sleep(500); await t.shot(path.join(SHOTS, `${n}-starlings.jpg`)); const p = await t.ev(`[...document.querySelectorAll('video')].filter(v=>!v.paused).length`); if (p) fails.push('reduced motion: a clip is playing'); } else { await t.c('Emulation.setDeviceMetricsOverride', { width: 1440, height: 14000, deviceScaleFactor: 1, mobile: false }); await sleep(600); await t.shot(path.join(SHOTS, 'nojs-long.jpg')); } await t.close(); }
+    for (const [n, o] of [['nojs', { js: false }], ['reduced', { reduced: true }]]) { t = await open(1440, 900, { ...o, label: n }); await t.shot(path.join(SHOTS, `${n}-hero.jpg`)); if (o.reduced) { await t.ev(`scrollTo({top:document.querySelector('#ten-thousand-starlings').offsetTop+300,behavior:'instant'})`); await sleep(500); await t.shot(path.join(SHOTS, `${n}-starlings.jpg`)); const p = await t.ev(`[...document.querySelectorAll('video')].filter(v=>!v.paused).length`); if (p) fails.push('reduced motion: a clip is playing'); } else { const { cssContentSize: z } = await t.c('Page.getLayoutMetrics'); const { data } = await t.c('Page.captureScreenshot', { format: 'jpeg', quality: 80, captureBeyondViewport: true, clip: { x: 0, y: 0, width: z.width, height: z.height, scale: .4 } }); await fs.writeFile(path.join(SHOTS, 'nojs-long.jpg'), Buffer.from(data, 'base64')); } await t.close(); }
   }
 } finally { ws.close(); chrome.kill(); srv.close(); srv.closeAllConnections(); await new Promise(r => chrome.once('exit', r)); await fs.rm(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
 
@@ -124,5 +125,5 @@ if (!args.includes('--no-links') && !DEV) {
 warns.push(...small);
 for (const w of new Set(warns)) console.log('note  ' + w);
 for (const f of new Set(fails)) console.log('FAIL  ' + f);
-console.log(fails.length ? `\n${new Set(fails).size} problems. Screenshots in shots/` : '\nNo problems. Screenshots in shots/');
+console.log(fails.length ? `\n${new Set(fails).size} problems. Screenshots in ${path.relative(ROOT, SHOTS)}/` : `\nNo problems. Screenshots in ${path.relative(ROOT, SHOTS)}/`);
 process.exit(fails.length ? 1 : 0);

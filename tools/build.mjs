@@ -16,6 +16,7 @@ const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEV = process.argv.includes('--dev'), STRICT = process.argv.includes('--strict');
 const FINAL = path.join(ROOT, DEV ? 'dist-dev' : 'dist'), DIST = FINAL + '.new', CACHE = path.join(ROOT, '.cache');
+const SYNCED = process.env.NGU_SYNCED || path.join(ROOT, 'synced'); // the variable is for tests with made-up press files
 const missing = [];
 // Written beside the target, then renamed: a build that is cut off never leaves half a file behind.
 const make = async (file, args) => { const [, base, ext] = /(.*)(\.\w+)$/.exec(file), tmp = `${base}.part${process.pid}${ext}`; await run('magick', ['-limit', 'thread', '2', ...args, tmp]); await fs.rename(tmp, file); };
@@ -49,7 +50,7 @@ const hash = b => crypto.createHash('sha1').update(b).digest('hex').slice(0, 8);
 
 /* ---------- games ---------- */
 for (const g of GAMES) {
-  const dir = path.join(ROOT, 'synced', g.slug), press = path.join(dir, 'press');
+  const dir = path.join(SYNCED, g.slug), press = path.join(dir, 'press');
   const info = existsSync(path.join(dir, 'sync.json')) ? JSON.parse(readFileSync(path.join(dir, 'sync.json'), 'utf8')) : { assets: {} };
   let pj = {};
   try { pj = JSON.parse(readFileSync(path.join(press, 'game.json'), 'utf8')); } catch (e) { if (e.code !== 'ENOENT') missing.push(`${g.slug}: game.json does not parse`); }
@@ -78,7 +79,7 @@ for (const g of GAMES) {
 const OFF = /(^|[-_. \/])(off|before|without|disabled)([-_. \/]|$)/i, ON = /(^|[-_. \/])(on|after|with|enabled)([-_. \/]|$)/i;
 const walk = d => existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : /\.(jpe?g|png|webp)$/i.test(e.name) ? [path.join(d, e.name)] : []) : [];
 function pair(slug, t) {
-  const base = path.join(ROOT, 'synced', slug, 'graphics'), rel = walk(base).map(f => path.relative(base, f));
+  const base = path.join(SYNCED, slug, 'graphics'), rel = walk(base).map(f => path.relative(base, f));
   const byNum = rel.filter(f => new RegExp(`(^|[^0-9])0?${t.n}([^0-9]|$)`).test(f.replace(/\d{3,}x?\d*/g, '')));
   const byWord = rel.filter(f => t.words.some(w => new RegExp(`(^|[^a-z])${w}`, 'i').test(f)));
   for (const set of [byWord, byNum]) { const off = set.find(f => OFF.test(f)), on = set.find(f => ON.test(f) && !OFF.test(f)); if (off && on) return { off: path.join(base, off), on: path.join(base, on) }; }
@@ -180,7 +181,7 @@ const html = `<!DOCTYPE html>
 <a class="skip" href="#games">Skip to the games</a>
 <header class="bar" id="top">
   <a class="mark" href="#top" aria-label="Numbers Go Up, top of the page">Numbers <span>Go</span> <span>Up</span></a>
-  <nav class="mini" aria-label="The eight games">${GAMES.map((g, i) => `<a href="#${g.slug}" class="d-${g.key}" data-i="${i}"><span class="mini-n" aria-hidden="true"><b></b></span><span class="tip">${esc(g.title)}</span></a>`).join('')}</nav>
+  <nav class="mini" aria-label="The eight games">${GAMES.map((g, i) => `<a href="#${g.slug}" class="d-${g.key}" data-i="${i}"><span class="mini-n" aria-hidden="true"><b>0</b></span><span class="tip">${esc(g.title)}</span></a>`).join('')}</nav>
   <a class="help" href="#downloads">Downloads</a>
 </header>
 <main>

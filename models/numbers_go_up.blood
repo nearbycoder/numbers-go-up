@@ -173,16 +173,16 @@ priv struct Snow { seed: u32 }
 impl bloodshot.SdfField for Snow {
     fn dist(f: Snow, q: bloodshot.V3) -> f32 {
         let n = bloodshot.Noise { seed: 71u32 }
-        let lump = n.fbm3(q.x*3.4, q.y*3.4, q.z*3.4, 5u32)
+        let lump = n.fbm3(q.x*5.6, q.y*5.6, q.z*5.6, 6u32)
         let grit = n.fbm3(q.x*19.0, q.y*19.0, q.z*19.0, 3u32)
         // Plough space: the blade is at x = 0 and pushes toward +x.
-        let d = ball(q, v(0.30, 0.0, 0.0), v(0.36, 0.36, 0.72))
-        d = melt(d, ball(q, v(0.10, 0.0, 0.80), v(0.52, 0.27, 0.27)), 0.16)
-        d = melt(d, ball(q, v(-0.75, 0.0, 0.86), v(0.95, 0.17, 0.20)), 0.16)
-        d = melt(d, ball(q, v(0.10, 0.0, -0.80), v(0.52, 0.25, 0.27)), 0.16)
-        d = melt(d, ball(q, v(-0.75, 0.0, -0.86), v(0.95, 0.15, 0.20)), 0.16)
-        d = melt(d, ball(q, v(0.95, -0.02, 0.05), v(0.75, 0.12, 0.95)), 0.22)
-        d = d - 0.075*lump - 0.012*grit
+        let d = ball(q, v(0.22, 0.0, 0.0), v(0.27, 0.30, 0.66))
+        d = melt(d, ball(q, v(0.10, 0.0, 0.80), v(0.46, 0.22, 0.22)), 0.10)
+        d = melt(d, ball(q, v(-0.75, 0.0, 0.86), v(0.95, 0.13, 0.16)), 0.08)
+        d = melt(d, ball(q, v(0.10, 0.0, -0.80), v(0.46, 0.22, 0.22)), 0.10)
+        d = melt(d, ball(q, v(-0.75, 0.0, -0.86), v(0.95, 0.12, 0.16)), 0.08)
+        d = melt(d, ball(q, v(0.85, -0.03, 0.0), v(0.62, 0.085, 0.80)), 0.10)
+        d = d - 0.105*lump - 0.026*grit
         std.f32.max(d, -q.y - 0.02)
     }
 }
@@ -206,7 +206,7 @@ impl bloodshot.SdfField for Moonlet {
             if e < 1.5 {
                 let bowl = if e < 1.0 { (e*e - 1.0) * 0.10 * size } else { 0.0 }
                 let rim = 0.045 * size * std.f32.exp(-34.0*(e - 1.0)*(e - 1.0))
-                d = d - bowl*f.r*2.2 - rim*f.r*2.2
+                d = d - bowl*f.r*3.4 - rim*f.r*3.0
             }
         }
         d * 0.8
@@ -376,8 +376,8 @@ priv fn walnut(w: u32, h: u32) -> (bloodshot.Color2D, bloodshot.Field2D) {
     let n = bloodshot.Noise { seed: 41u32 }
     let col = bloodshot.Color2D.fill(w, h, bloodshot.Rgba2D { r: 0.0, g: 0.0, b: 0.0, a: 1.0 })
     let rough = bloodshot.Field2D.zeros(w, h)
-    let pale = bloodshot.V3.srgb(116, 72, 42)
-    let deep = bloodshot.V3.srgb(44, 24, 15)
+    let pale = bloodshot.V3.srgb(112, 80, 54)
+    let deep = bloodshot.V3.srgb(38, 26, 20)
     for y in 0u32..h {
         for x in 0u32..w {
             let u = x.to_f32() / w.to_f32()
@@ -410,7 +410,7 @@ pub struct Desk {
 }
 
 @derive(Copy)
-priv struct Look { spp: u32, exposure: f32, stop: f32, key: f32, rim: f32, room: f32, denoise: u32, shot: u32 }
+priv struct Look { spp: u32, exposure: f32, stop: f32, key: f32, rim: f32, room: f32, denoise: u32, shot: u32, pan_x: f32, pan_y: f32, zoom: f32, at_x: u32, at_y: u32, at_w: u32, at_h: u32 }
 
 priv struct Shop { g: bloodshot.Geometry3D, parts: Vec<Part>, swing: Vec<Part> }
 
@@ -657,7 +657,7 @@ priv fn build_plough(mut s: Shop, f: Finish, pose: bloodshot.Transform3D) fails 
     // A load of grit in the back.
     s.put(carve(Grit { seed: 1u32 }, v(-2.0, 0.60, -0.36), v(-1.26, 1.0, 0.36), 0.012)?, pose, bloodshot.Material3D { albedo: bloodshot.V3.srgb(120, 88, 58), roughness: 0.9 })
     s.put(carve(Snow { seed: 1u32 }, v(-1.86, -0.03, -1.36), v(1.86, 0.56, 1.36), 0.018)?, pose, bloodshot.Material3D {
-        albedo: v(0.90, 0.92, 0.96), roughness: 0.62, diffuse_roughness: 0.6
+        albedo: v(0.66, 0.70, 0.77), roughness: 0.55, diffuse_roughness: 0.6
     })
 }
 
@@ -718,15 +718,24 @@ priv fn build_bucket(mut s: Shop, f: Finish, pose: bloodshot.Transform3D) {
 priv fn build_moon(mut s: Shop, f: Finish, pose: bloodshot.Transform3D) fails { bloodshot.Error } {
     let c = v(0.0, 0.70, 0.0)
     let glass = bloodshot.Material3D {
-        albedo: v(1.0, 1.0, 1.0), ior: 1.47, roughness: 0.0, transparent_shadows: true, sigma_a: v(0.16, 0.07, 0.03)
+        albedo: v(1.0, 1.0, 1.0), ior: 1.47, roughness: 0.0, transparent_shadows: true, sigma_a: v(0.10, 0.03, 0.02)
     }
     s.put(bloodshot.Mesh3D.sphere(0.56, 3), pose.compose(bloodshot.Transform3D.at(c)), glass)
     let air = bloodshot.Mesh3D.sphere(0.515, 3)
     bloodshot.mesh_flip_winding(mut air)
     s.put(move air, pose.compose(bloodshot.Transform3D.at(c)), glass)
-    s.put(carve(Moonlet { r: 0.40 }, v(-0.45, -0.45, -0.45), v(0.45, 0.45, 0.45), 0.0075)?, pose.compose(bloodshot.Transform3D.at(c)), bloodshot.Material3D {
-        albedo: v(0.82, 0.80, 0.75), roughness: 0.55, emission: v(0.17, 0.13, 0.08)
-    })
+    let stone = carve(Moonlet { r: 0.40 }, v(-0.45, -0.45, -0.45), v(0.45, 0.45, 0.45), 0.0068)?
+    let paint = Vec.with_capacity<bloodshot.Paint3D>(stone.positions.len())
+    let n = bloodshot.Noise { seed: 77u32 }
+    for q in stone.positions {
+        let u = q.unit()
+        let sea = bloodshot.remap_clamped(n.fbm3(u.x*1.5, u.y*1.5, u.z*1.5, 5u32), -0.06, 0.16, 0.0, 1.0)
+        let pit = bloodshot.remap_clamped(q.length(), 0.385, 0.408, 0.35, 1.0)
+        let c = v(0.86, 0.80, 0.68).lerp(v(0.20, 0.20, 0.23), sea).mul(pit)
+        paint.push(bloodshot.Paint3D { tint: c, source: q })
+    }
+    let id = s.g.painted_mesh(move stone, paint.view_of())?
+    s.again(id, pose.compose(bloodshot.Transform3D.at(c)), bloodshot.Material3D { albedo: v(1.0, 1.0, 1.0), roughness: 0.6 })
     // The pontil tip, drawn off with a twist.
     s.put(turned([p(0.13, -0.02), p(0.085, 0.03), p(0.045, 0.075), p(0.038, 0.12), p(0.055, 0.155), p(0.045, 0.19), p(0.0, 0.205)], 48u32), pose.compose(at(0.0, 1.245, 0.0)), glass)
     s.put(turned([p(0.40, 0.0), p(0.42, 0.015), p(0.42, 0.045), p(0.38, 0.065), p(0.20, 0.085), p(0.13, 0.12), p(0.16, 0.16), p(0.255, 0.20), p(0.27, 0.225), p(0.25, 0.235), p(0.0, 0.17)], 96u32), pose, f.brass)
@@ -792,7 +801,7 @@ priv fn Jib.corner(j: Jib, t: f32, a: f32, b: f32) -> bloodshot.V3 {
 }
 
 priv fn build_crane(mut s: Shop, f: Finish) {
-    let sun = gloss(bloodshot.V3.srgb(238, 170, 26), 0.33)
+    let sun = gloss(bloodshot.V3.srgb(244, 206, 62), 0.33)
     let base = v(3.02, DECK_Y, -0.92)
     s.put(turned([p(0.30, 0.0), p(0.31, 0.015), p(0.31, 0.06), p(0.28, 0.08), p(0.19, 0.09), p(0.18, 0.13), p(0.0, 0.13)], 64u32), bloodshot.Transform3D.at(base), f.brass)
     let cab = bloodshot.Mesh3D {}
@@ -849,11 +858,13 @@ priv fn build_crane(mut s: Shop, f: Finish) {
 
 // ── Exposure ────────────────────────────────────────────────────────────────
 
-priv fn lens(shot: u32, stop: f32) -> bloodshot.Camera3D {
+priv fn lens(shot: u32, stop: f32, look: Look) -> bloodshot.Camera3D {
     // Hero 0, share 1, tall 2.
     let eye = if shot == 2u32 { v(-3.6, 7.2, 21.5) } else if shot == 1u32 { v(-3.6, 6.4, 18.0) } else { v(-4.4, 6.8, 18.6) }
-    let aim = if shot == 2u32 { v(0.35, 4.3, 0.0) } else if shot == 1u32 { v(-0.7, 2.45, 0.0) } else { v(-1.35, 2.72, 0.0) }
-    let focal = if shot == 2u32 { 1.28 } else if shot == 1u32 { 1.48 } else { 1.40 }
+    let aim = if shot == 2u32 { v(0.65, 4.75, 0.0) } else if shot == 1u32 { v(-0.7, 2.45, 0.0) } else { v(-1.35, 2.72, 0.0) }
+    let focal = if shot == 2u32 { 0.95 } else if shot == 1u32 { 1.48 } else { 1.40 }
+    aim = aim.add(v(look.pan_x, look.pan_y, 0.0))
+    focal = focal * look.zoom
     let f = aim.sub(eye).unit()
     let mark = v(-0.4, 2.2, 1.0)
     bloodshot.Camera3D.photograph(eye, aim, mark.sub(eye).dot(f), 0.60, focal, stop)
@@ -884,7 +895,7 @@ priv fn swing_pose(t: f32) -> bloodshot.Transform3D {
 
 priv fn expose(d: Desk, mut s: bloodshot.Scene3D, shot: u32, t: f32, shut: f32) {
     let q = d.look
-    let cam = lens(shot, q.stop)
+    let cam = lens(shot, q.stop, q)
     s.begin_shutter(cam, cam, bloodshot.Trace3D {
         spp: q.spp, bounces: 8u32, sample_key: .Some(77u64), denoise_passes: q.denoise, coverage_filter: 0.62
         environment: v(0.012, 0.011, 0.013).mul(q.room), exposure: q.exposure, firefly_limit: 9.0, filter_glossy: 0.6
@@ -1011,10 +1022,10 @@ priv fn build(look: Look) -> bloodshot.Scene<Desk> needs { bloodshot.TextHost } 
     let wall = bloodshot.Mesh3D {}
     wall.push_quad([v(-60.0, -12.0, -34.0), v(60.0, -12.0, -34.0), v(60.0, 40.0, -34.0), v(-60.0, 40.0, -34.0)]
         bloodshot.UV3D { u: 0.0, v: 0.0 }, bloodshot.UV3D { u: 1.0, v: 1.0 })
-    s.put(move wall, at(0.0, 0.0, 0.0), bloodshot.Material3D { albedo: bloodshot.V3.srgb(70, 46, 34), roughness: 0.9 })
+    s.put(move wall, at(0.0, 0.0, 0.0), bloodshot.Material3D { albedo: bloodshot.V3.srgb(50, 62, 70), roughness: 0.9 })
     let bulb = s.g.add(bloodshot.Mesh3D.sphere(0.55, 2))
     let spots: [(f32, f32, f32, f32); 5] = [
-        (13.4, 8.6, -29.0, 1.0), (17.2, 5.6, -30.0, 0.8), (15.0, 2.6, -27.0, 1.2), (19.6, 9.8, -31.0, 0.6), (-13.5, 2.0, -30.0, 0.35)
+        (15.4, 9.4, -33.3, 1.0), (19.4, 5.8, -33.3, 0.7), (16.6, 2.4, -33.3, 1.0), (22.6, 9.6, -33.3, 0.6), (21.4, 1.2, -33.3, 0.5)
     ]
     for k in spots { s.again(bulb, at(k.0, k.1, k.2), bloodshot.Material3D { emission: bloodshot.kelvin_to_rgb(2300.0).mul(k.3*2.4), ..f.lamp.clone() }) }
 
@@ -1027,9 +1038,11 @@ priv fn build(look: Look) -> bloodshot.Scene<Desk> needs { bloodshot.TextHost } 
     build_volcano(mut s, f, at(0.86, DECK_Y + 0.055, -0.33).yaw(-0.3).scaled(1.05, 1.05, 1.05))?
     build_comet(mut s, f, at(2.30, DECK_Y, -0.30))
     build_crane(mut s, f)
-    build_plough(mut s, f, at(-4.75, 0.0, 2.15).yaw(-0.42))?
-    build_moon(mut s, f, at(2.62, 0.0, 3.05))?
-    build_bucket(mut s, f, at(4.45, 0.0, 2.1).yaw(0.5))
+    // The tall poster has no table to the left, so its three come round to the front.
+    let tall = look.shot == 2u32
+    build_plough(mut s, f, if tall { at(-1.45, 0.0, 4.35).yaw(-0.30) } else { at(-4.75, 0.0, 2.15).yaw(-0.42) })?
+    build_moon(mut s, f, if tall { at(2.35, 0.0, 4.1) } else { at(2.62, 0.0, 3.05) })?
+    build_bucket(mut s, f, if tall { at(4.15, 0.0, 3.0).yaw(0.5) } else { at(4.45, 0.0, 2.1).yaw(0.5) })
 
     let card = s.g.add(bloodshot.Mesh3D.panel())
     let seq = bloodshot.Seq.new()
@@ -1058,6 +1071,13 @@ priv fn controls(mut m: bloodshot.FilmParams) -> Look fails { bloodshot.Error } 
         rim: m.float(num("rim", 1.0, 10.0, "Back light power"))?.to_f32()
         room: m.float(num("room", 1.0, 40.0, "Ambient level"))?.to_f32()
         denoise: m.float(num("denoise", 0.0, 6.0, "A-trous passes"))?.to_u32()
+        pan_x: m.float(num("pan_x", 20.0, 40.0, "Aim offset plus 20"))?.to_f32() - 20.0
+        pan_y: m.float(num("pan_y", 20.0, 40.0, "Aim offset plus 20"))?.to_f32() - 20.0
+        zoom: m.float(num("zoom", 1.0, 5.0, "Focal length multiplier"))?.to_f32()
+        at_x: m.float(num("at_x", 0.0, 8192.0, "Traced region, left"))?.to_u32()
+        at_y: m.float(num("at_y", 0.0, 8192.0, "Traced region, top"))?.to_u32()
+        at_w: m.float(num("at_w", 0.0, 8192.0, "Traced region, width; 0 for the frame"))?.to_u32()
+        at_h: m.float(num("at_h", 0.0, 8192.0, "Traced region, height"))?.to_u32()
         shot: m.float(num("shot", 9.0, 9.0, "0 hero, 1 share, 2 tall, 9 by aspect"))?.to_u32()
     }
 }
@@ -1073,6 +1093,8 @@ priv fn run(args: Vec<str>) -> u8 needs {
         params.apply_cli_overrides()?
         let look = controls(mut params)?
         let .Some(opts) = params.finish()? else { return 0u8 }
+        // The loop only needs the drums traced again; the rest is the poster.
+        if look.at_w > 0u32 { bloodshot.Host.pathtrace_region(look.at_x, look.at_y, look.at_w, look.at_h) }
         bloodshot.run_scene_cli(build(look)?, opts)
     } catch {
         e => {
