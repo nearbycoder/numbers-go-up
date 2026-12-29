@@ -1,6 +1,16 @@
 /// Numbers Go Up. A brass and enamel counter with eight small passengers.
 /// One unit is 40 mm. The aspect ratio picks the camera: wide, share or tall.
 /// Frame 0 is the poster. The film is a seamless 5 s loop.
+///
+/// Every picture on the site comes from this one file. In a bloodshot checkout:
+///   copy it to src/examples/flagship/ and models/fonts/Anybody-Drum.ttf to
+///   assets/numbers-go-up/, then ./scripts/bloodshot build numbers_go_up
+///   export BLOODSHOT_TRACE=cpu   (the wgpu path stalled one GPU on this scene)
+///   wide   --still a.png --size 2560x1440 --scale 1 --set spp=60 --set denoise=3 --set exposure=1.75
+///   tall   --size 1080x1620 --set shot=2 --set pan_x=20.32 --set pan_y=20.1 --set zoom=0.925
+///   share  --size 1200x630
+///   loop   --stills dir --at f0,f1.. --size 1920x1080 --fps 24, with at_x, at_y, at_w, at_h
+///          round the drums, laid over the wide picture at half size
 namespace bloodshot.numbers_go_up
 
 priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
