@@ -13,7 +13,7 @@ let n = 0, laps = 0;
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (Number.isFinite(s?.n) && s.n >= 0 && s.n < FULL) { n = Math.floor(s.n); laps = Math.max(0, s.laps | 0); } } catch { /* private window */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ n, laps })); } catch { /* full or blocked */ } };
 const digit = k => Math.floor(n / 10 ** k) % 10;
-const D = drums.map((el, k) => ({ el, cyl: $('.cyl', el), at: digit(k), to: digit(k), v: 0, wait: 0, lean: 0 }));
+const D = drums.map((el, k) => ({ el, cyl: $('.cyl', el), at: still.matches ? digit(k) : digit(k) - 7 - k, to: digit(k), v: 0, wait: 0, lean: 0 }));
 
 const WOKE = [
   'Push a drum. Hold it if you like.',
@@ -79,9 +79,9 @@ function turn(now) {
     }
     if (d.wait > 0) { d.wait -= dt * 1000; busy = true; aim = d.at; }
     if (still.matches) { d.at = d.to; d.v = 0; }
-    else { d.v += ((aim - d.at) * 420 - d.v * 26) * dt; d.at += d.v * dt; }
+    else { const pull = clamp(aim - d.at, -1, 1); d.v += (pull * 420 - d.v * 26) * dt; d.at += d.v * dt; }
     if (Math.abs(d.v) > .002 || Math.abs(aim - d.at) > .001) busy = true; else if (!d.busy) { d.at = aim; }
-    d.cyl.style.setProperty('--a', (d.at % 10 * 36).toFixed(2) + 'deg');
+    d.cyl.style.setProperty('--a', (((d.at % 10) + 10) % 10 * 36).toFixed(2) + 'deg');
   });
   raf = busy ? requestAnimationFrame(turn) : 0;
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Opens the built site in headless Chrome and looks for trouble.
-//   node tools/check.mjs [dist-dev] [--widths 360,768] [--no-links] [--only slug]
+//   node tools/check.mjs [dist-dev] [--widths 360,768] [--quick] [--no-links] [--only slug]
 // Saves screenshots of every section in shots/<width>/. Exit code 1 if anything failed.
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -89,7 +89,7 @@ try {
     if (b > 3e6) fails.push(`${label}: ${(b / 1e6).toFixed(1)} MB before videos`);
     await t.close();
   }
-  if (!only) {
+  if (!only && !args.includes('--quick')) {
     // the toy, by keyboard and by pointer
     t = await open(1440, 900, { label: 'toy' });
     const read = `+[...document.querySelectorAll('.mini b')].map(b=>b.textContent).join('')`;

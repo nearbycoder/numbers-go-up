@@ -15,8 +15,10 @@ import { scenes } from '../src/scenes.mjs';
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEV = process.argv.includes('--dev'), STRICT = process.argv.includes('--strict');
-const DIST = path.join(ROOT, DEV ? 'dist-dev' : 'dist'), CACHE = path.join(ROOT, '.cache');
+const FINAL = path.join(ROOT, DEV ? 'dist-dev' : 'dist'), DIST = FINAL + '.new', CACHE = path.join(ROOT, '.cache');
 const missing = [];
+// Written beside the target, then renamed: a build that is cut off never leaves half a file behind.
+const make = async (file, args) => { const [, base, ext] = /(.*)(\.\w+)$/.exec(file), tmp = `${base}.part${process.pid}${ext}`; await run('magick', ['-limit', 'thread', '2', ...args, tmp]); await fs.rename(tmp, file); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const text = v => (typeof v === 'string' && v.trim() && v.length < 200 ? v.trim() : null);
 const mb = b => (b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB');
@@ -28,7 +30,7 @@ await fs.mkdir(CACHE, { recursive: true });
 async function image(src, name, width, quality = 80) {
   const buf = await fs.readFile(src), h = crypto.createHash('sha1').update(buf).update(`${width}q${quality}v1`).digest('hex').slice(0, 10);
   const cached = path.join(CACHE, h + '.webp'), out = `media/${name}-${width}.${h.slice(0, 6)}.webp`;
-  if (!existsSync(cached)) await run('magick', ['-limit', 'thread', '2', src, '-auto-orient', '-strip', '-resize', `${width}x>`, '-quality', String(quality), '-define', 'webp:method=5', cached]);
+  if (!existsSync(cached)) await make(cached, [src, '-auto-orient', '-strip', '-resize', `${width}x>`, '-quality', String(quality), '-define', 'webp:method=5']);
   await fs.copyFile(cached, path.join(DIST, out));
   return out;
 }
@@ -38,7 +40,7 @@ const pics = async (src, name, widths, q) => {
 };
 async function standIn(name, label, fill, ink) {
   const p = path.join(CACHE, `standin-${name}.png`);
-  if (!existsSync(p)) await run('magick', ['-size', '1600x900', `xc:${fill}`, '-fill', 'none', '-stroke', ink, '-strokewidth', '3', '-draw', 'line 0,0 1600,900 line 0,900 1600,0', '-fill', ink, '-stroke', 'none', '-font', FONT, '-pointsize', '64', '-gravity', 'center', '-annotate', '0', `STAND-IN\n${label}`, p]);
+  if (!existsSync(p)) await make(p, ['-size', '1600x900', `xc:${fill}`, '-fill', 'none', '-stroke', ink, '-strokewidth', '3', '-draw', 'line 0,0 1600,900 line 0,900 1600,0', '-fill', ink, '-stroke', 'none', '-font', FONT, '-pointsize', '64', '-gravity', 'center', '-annotate', '0', `STAND-IN\n${label}`]);
   return p;
 }
 const FONT = DEV ? (await run('fc-match', ['-f', '%{file}', 'sans:bold'])).stdout : '';
@@ -241,6 +243,7 @@ if (!DEV && /stand-in|size to come/i.test(html)) throw new Error('stand-in reach
 
 const size = async d => (await Promise.all((await fs.readdir(d, { withFileTypes: true, recursive: true })).filter(e => e.isFile()).map(async e => [e.name, (await fs.stat(path.join(e.parentPath, e.name))).size])));
 const all = await size(DIST), vid = all.filter(([n]) => n.endsWith('.mp4')).reduce((a, [, s]) => a + s, 0), tot = all.reduce((a, [, s]) => a + s, 0);
-console.log(`${path.relative(ROOT, DIST)}/ written: ${mb(tot - vid)} without videos, ${mb(vid || 1)} of video`);
+await fs.rm(FINAL, { recursive: true, force: true }); await fs.rename(DIST, FINAL);
+console.log(`${path.relative(ROOT, FINAL)}/ written: ${mb(tot - vid)} without videos, ${mb(vid || 1)} of video`);
 if (missing.length) console.log(`\nWaiting for the games (${missing.length})${DEV ? ', shown as stand-ins' : ', left out'}:\n  ` + missing.join('\n  '));
 if (missing.length && STRICT) process.exit(1);

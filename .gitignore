@@ -2,5 +2,6 @@ node_modules/
 synced/
 dist/
 dist-dev/
+*.new/
 .cache/
 shots/
