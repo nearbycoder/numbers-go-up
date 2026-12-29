@@ -68,7 +68,7 @@ export const GAMES = [
     mood: 'Calm me down', why: 'You cannot fail. Every accident is a style that somebody wants.',
   },
   {
-    slug: 'the-long-way-round', key: 'round', art: 'shot-1', crop: '96%x96%+0+0', title: 'The Long Way Round', lines: ['The Long', 'Way Round'], short: 'Round',
+    slug: 'the-long-way-round', key: 'round', title: 'The Long Way Round', lines: ['The Long', 'Way Round'], short: 'Round',
     premise: 'Every comet you throw keeps going round forever, and pays you every time it comes home.',
     more: 'Each world plays a note as a comet passes. Throw enough of them and the sky is a piece of music that only you have.',
     verb: 'Throw comets', view: '2D, brass orrery', length: '3 to 5 hours, with an ending',
