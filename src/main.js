@@ -6,6 +6,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
    One rule: a drum can be pushed once the number has reached it. Higher drums are heavier.
    The number never goes down. Saved in this browser only. */
 const KEY = 'numbers-go-up.v1', FULL = 1e8;
+const now_ = $('#now');
 const drums = $$('.drum').sort((a, b) => a.dataset.k - b.dataset.k);     // ones first
 const mini = $$('.mini a').reverse().map(a => $('b', a));
 const say = $('#say'), zero = $('#zero');
@@ -31,7 +32,7 @@ const topDrum = () => { let k = 0; while (k < 7 && n >= 10 ** (k + 1)) k++; retu
 
 function paint() {
   D.forEach((d, k) => { d.el.setAttribute('aria-disabled', String(!reached(k))); mini[k].textContent = digit(k); });
-  zero.hidden = n < 100 && !laps;
+  zero.hidden = n < 100 && !laps && !undo;
 }
 function tell(t) { if (say.textContent !== t) say.textContent = t; }
 function add(v, from = 0) {
@@ -42,7 +43,11 @@ function add(v, from = 0) {
   const t = topDrum(); if (t > top_ && !laps) tell(WOKE[t]); top_ = t;
   paint(); wake();
 }
-function reset() { n = 0; laps = 0; top_ = 0; D.forEach(d => { d.at = ((d.at % 10) + 10) % 10; d.to = d.at > .5 ? 10 : 0; }); tell(WOKE[0]); save(); paint(); wake(); drums[0].focus(); }
+let undo = null;
+function reset() {
+  if (undo) { clearTimeout(undo.t); ({ n, laps } = undo); undo = null; zero.textContent = 'Back to zero'; D.forEach((d, k) => { d.at = ((d.at % 10) + 10) % 10; d.to = digit(k); }); top_ = topDrum(); tell('As it was.'); save(); paint(); wake(); return; }
+  undo = { n, laps, t: setTimeout(() => { undo = null; zero.textContent = 'Back to zero'; paint(); }, 8000) }; zero.textContent = 'Undo';
+  n = 0; laps = 0; top_ = 0; D.forEach(d => { d.at = ((d.at % 10) + 10) % 10; d.to = d.at > .5 ? 10 : 0; }); tell(WOKE[0]); save(); paint(); wake(); }
 zero.addEventListener('click', reset);
 
 const weight = k => 110 + k * 150;
@@ -74,7 +79,7 @@ function turn(now) {
     let aim = d.to + d.lean;
     if (d.busy) {
       d.busy -= dt * 1000; busy = true;
-      if (d.busy <= 0) { d.busy = 0; add(10 ** k, k); d.v += 2; if (held === k) push(k); }
+      if (d.busy <= 0) { d.busy = 0; add(10 ** k, k); now_.textContent = `The number is ${n.toLocaleString('en-US')}.`; d.v += 2; if (held === k) push(k); }
       else aim += .42 * (1 - d.busy / d.full);
     }
     if (d.wait > 0) { d.wait -= dt * 1000; busy = true; aim = d.at; }
@@ -93,9 +98,9 @@ setTimeout(() => { if (n < 10) tell(WOKE[0]); }, 2600);
 
 /* ================= picker ================= */
 const picks = $$('[data-pick]'), cyl = $('.anscyl');
-let turnTo = 3;
+let turnTo = +cyl.dataset.first; const FIRST = turnTo;
 const light = i => $$('.spot').forEach(s => s.classList.toggle('lit', +s.dataset.spot === i));
-light(3);
+light(FIRST);
 picks.forEach(a => {
   a.setAttribute('role', 'button');
   const on = e => {
@@ -107,11 +112,11 @@ picks.forEach(a => {
     light(i);
   };
   a.addEventListener('click', on); a.addEventListener('keydown', e => { if (e.key === ' ') on(e); });
-  a.setAttribute('aria-pressed', String(+a.dataset.pick === 3));
+  a.setAttribute('aria-pressed', String(+a.dataset.pick === FIRST));
 });
 
 /* ================= each game's own number ================= */
-const games = $$('.game').map(el => ({ el, i: +el.dataset.i, g: JSON.parse($('.gauge', el).dataset.gauge), num: $('.gnum', el), val: $('.gval', el), p: -1, txt: '' }));
+const games = $$('.game').map(el => ({ el, i: +el.dataset.i, g: JSON.parse($('.gauge', el).dataset.gauge), num: $('.gnum', el), box: $('.gauge', el), val: $('.gval', el), p: -1, txt: '' }));
 const comma = v => Math.round(v).toLocaleString('en-US');
 function reading(g, p) {
   const v = g.log ? g.from * (g.to / g.from) ** p : g.from + (g.to - g.from) * p;
@@ -125,18 +130,22 @@ games.forEach(o => {
   const first = reading(o.g, 0)[0]; o.num.innerHTML = [...first].map(c => `<i${/\d/.test(c) ? '' : ' class="c"'}>${c}</i>`).join('');
   o.unit = document.createElement('span'); o.unit.className = 'gunit'; if (o.g.metres) o.val.append(o.unit);
 });
+const pick = $('#pick');
 function measure() {
   const vh = innerHeight; let cur = -1;
+  pick.classList.toggle('stick', pick.getBoundingClientRect().top < vh * .55);   // the answer bar must not cover the first screen
   for (const o of games) {
     const r = o.el.getBoundingClientRect();
     if (r.top < vh * .5 && r.bottom > vh * .5) cur = o.i;
     if (r.bottom < -vh * .3 || r.top > vh * 1.3) { o.near = false; continue; }
     o.near = true;
     const p = still.matches ? 1 : clamp((vh * .7 - r.top) / (r.height - vh * .35));
-    if (Math.abs(p - o.p) < .0004) continue;
-    o.p = p; o.el.style.setProperty('--p', p.toFixed(4));
+    // the number has its own clock: it starts as it comes into view and is done well before it leaves
+    const gr = o.box.getBoundingClientRect(), q = still.matches ? 1 : clamp((vh * .94 - gr.bottom) / (vh * .36));
+    if (Math.abs(p - o.p) < .0004 && q === o.q) continue;
+    o.p = p; o.q = q; o.el.style.setProperty('--p', p.toFixed(4));
     if (o.i === 2) o.el.style.setProperty('--swing', (Math.cos(p * 13) * 34 * (1 - p * .25)).toFixed(2) + 'deg');
-    const [t, u] = reading(o.g, clamp(p * 1.12));
+    const [t, u] = reading(o.g, q);
     if (t !== o.txt) { o.txt = t; o.num.innerHTML = [...t].map(c => `<i${/\d/.test(c) ? '' : ' class="c"'}>${c}</i>`).join(''); }
     o.unit.textContent = u;
   }
@@ -149,7 +158,7 @@ addEventListener('scroll', ask, { passive: true }); addEventListener('resize', a
 /* ================= clips: play only while you can see them ================= */
 const quiet = still.matches || navigator.connection?.saveData;
 const watch = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
-  if (isIntersecting && !v.dataset.stopped) v.play().catch(() => { v.controls = true; v.classList.add('on'); }); else v.pause();
+  if (isIntersecting && !v.dataset.stopped) v.play().catch(e => { if (e.name === 'NotAllowedError') v.dataset.stopped = '1'; }); else v.pause();
 }), { threshold: .35 });
 $$('.screen video').forEach(v => {
   const b = v.parentElement.querySelector('.pause'), label = () => { b.textContent = v.paused ? 'Play clip' : 'Pause clip'; };
@@ -164,7 +173,8 @@ $$('.screen video').forEach(v => {
 const ua = navigator.userAgent, plat = navigator.userAgentData?.platform || '';
 const ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
 const mine = ios ? '' : /Android/i.test(ua) ? 'android' : /Win/i.test(plat || ua) ? 'windows' : /mac/i.test(plat || ua) ? 'mac' : /Linux|X11/i.test(plat || ua) ? 'linux' : '';
-if (mine) $$(`[data-os="${mine}"]`).forEach(li => { li.classList.add('mine'); li.parentElement.prepend(li); if (li.tagName === 'LI') li.firstChild.firstChild.textContent = 'Download for ' + li.firstChild.firstChild.textContent; });
+if (ios) document.documentElement.classList.add('ios-device');
+if (mine) $$(`[data-os="${mine}"]`).forEach(li => { li.classList.add('mine'); li.parentElement.prepend(li); if (li.tagName === 'LI' && !li.closest('.shelf')) li.firstChild.firstChild.textContent = 'Download for ' + li.firstChild.firstChild.textContent; });
 
 /* ================= before and after ================= */
 const bas = $$('.ba'), tabs = $$('[data-tech]');
@@ -172,7 +182,7 @@ bas.forEach((f, i) => {
   if (!i) f.classList.add('show');
   const box = $('.ba-pics', f), r = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: 100, value: 50 });
   r.setAttribute('aria-label', `${$('strong', f).textContent}: drag to compare off and on`);
-  r.addEventListener('input', () => box.style.setProperty('--x', r.value + '%')); box.append(r);
+  r.addEventListener('input', () => box.style.setProperty('--x', r.value + '%')); const g = document.createElement('span'); g.className = 'grip'; g.textContent = '‹ ›'; box.append(g, r);
 });
 tabs.forEach((a, i) => {
   a.setAttribute('role', 'button'); a.setAttribute('aria-pressed', String(!i));

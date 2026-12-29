@@ -10,10 +10,10 @@ node tools/build.mjs         # write dist/, leaving out whatever a game has not 
 node tools/check.mjs         # open dist/ at 360, 768, 1440 and 2560 px; errors, overflow, links, screenshots
 ```
 
-Publish the contents of `dist/` as the root of the `gh-pages` branch.
+`tools/publish.sh` then puts `dist/` on the `gh-pages` branch. The page can go out before every game is done: its words, the picker and the downloads list follow from which games are live.
 
 - `node tools/build.mjs --strict` fails if anything is still missing. Use it for the final publish.
-- `node tools/build.mjs --dev` writes `dist-dev/` with labelled stand-ins, for design work. They cannot end up in `dist/`.
+- `node tools/build.mjs --dev` writes `dist-dev/` with labelled stand-ins, for design work. They cannot end up in `dist/`. Add `--out slug,slug` to see a partial launch.
 - `node tools/sync.mjs --local ~/idle8` reads `press/` and `docs/graphics/` from local folders for games that are not pushed yet.
 - `node tools/share.mjs` redraws the share picture and touch icon.
 

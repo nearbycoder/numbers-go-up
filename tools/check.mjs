@@ -33,7 +33,7 @@ await new Promise(r => srv.once('listening', r));
 const ORIGIN = `http://127.0.0.1:${srv.address().port}`, URL_ = ORIGIN + BASE;
 
 const prof = await fs.mkdtemp(path.join(os.tmpdir(), 'ngu-chrome-'));
-const chrome = spawn('google-chrome-stable', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', '--renderer-process-limit=2', '--mute-audio', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const chrome = spawn('google-chrome-stable', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--disable-extensions', '--hide-scrollbars', '--renderer-process-limit=2', '--mute-audio', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 process.on('exit', () => chrome.kill('SIGKILL')); for (const g of ['SIGTERM', 'SIGINT']) process.on(g, () => process.exit(1));
 const wsUrl = await new Promise((ok, no) => { let t = ''; chrome.stderr.on('data', d => { t += d; const m = /ws:\/\/\S+/.exec(t); if (m) ok(m[0]); }); setTimeout(() => no(new Error('Chrome did not start: ' + t.slice(-400))), 180000).unref(); });
 const ws = new WebSocket(wsUrl); await new Promise(r => { ws.onopen = r; });
@@ -47,7 +47,7 @@ async function open(w, h, { js = true, reduced = false, label }) {
   let bytes = 0, vid = 0; const type = {};
   const f = m => {
     if (m.sessionId !== s) return; const p = m.params;
-    if (m.method === 'Runtime.exceptionThrown') fails.push(`${label}: exception: ${p.exceptionDetails.exception?.description || p.exceptionDetails.text}`);
+    if (m.method === 'Runtime.exceptionThrown') fails.push(`${label}: exception: ${p.exceptionDetails.text} ${p.exceptionDetails.exception?.description || ''} ${JSON.stringify(p.exceptionDetails.exception?.preview?.properties || p.exceptionDetails.exception || '').slice(0, 300)} ${p.exceptionDetails.url || ''}:${p.exceptionDetails.lineNumber}`);
     if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(p.type)) fails.push(`${label}: console ${p.type}: ${p.args.map(a => a.value ?? a.description).join(' ')}`);
     if (m.method === 'Log.entryAdded' && p.entry.level === 'error') fails.push(`${label}: ${p.entry.text} ${p.entry.url || ''}`);
     if (m.method === 'Network.requestWillBeSent' && /^http/.test(p.request.url) && !p.request.url.startsWith(ORIGIN)) fails.push(`${label}: request left the site: ${p.request.url}`);
@@ -84,6 +84,7 @@ try {
       for (let k = 0; k < steps; k++) { await go(s.y + Math.min(k * (h - 56), Math.max(0, s.h - h + 56))); await t.shot(path.join(out, `${i + 2}`.padStart(2, '0') + `-${s.id}-${k + 1}.jpg`)); }
     }
     if (!only) for (const [n, q] of [['10-making', '#making'], ['11-downloads', '#downloads'], ['12-foot', '.foot']]) { const [y, H] = await t.ev(`(e=>[e.getBoundingClientRect().top+scrollY-56,e.offsetHeight])(document.querySelector('${q}'))`); await go(y); await t.shot(path.join(out, n + '.jpg')); if (H > h * 1.2) { await go(y + H - h + 56); await t.shot(path.join(out, n + '-b.jpg')); } }
+    if (!only) for (const o of await t.ev(`[...document.querySelectorAll('.moods a')].filter(a=>{a.scrollIntoView({block:'center',behavior:'instant'});const r=a.getBoundingClientRect(),e=document.elementFromPoint(r.left+Math.min(40,r.width/2),r.top+r.height/2);return !a.contains(e)}).map(a=>a.textContent)`)) fails.push(`${label}: mood is covered: ${o}`);
     for (const o of await t.ev(OVER)) fails.push(`${label}: overflow: ${o}`);
     if (w < 700) for (const o of await t.ev(`[...document.querySelectorAll('.dl a,.links a,.play,.moods a,.down,.pause,.tlist a')].filter(e=>e.offsetWidth&&e.offsetHeight<40).map(e=>e.textContent.trim().slice(0,30)+' '+e.offsetHeight+'px')`)) warns.push(`${label}: small target: ${o}`);
     const [b, v] = t.size(); console.log(`${label}: ${(b / 1e6).toFixed(2)} MB scrolled to the end, plus ${(v / 1e6).toFixed(1)} MB video`);
@@ -124,7 +125,7 @@ try {
 /* links */
 const html = await fs.readFile(path.join(dir, 'index.html'), 'utf8'), ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])), ext = new Set();
 for (const [, u] of html.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
-  if (u.startsWith('#')) { if (u.length > 1 && !ids.has(u.slice(1))) fails.push(`link: nothing has the id ${u}`); } else if (/^https?:/.test(u)) ext.add(u.replace(/&amp;/g, '&')); else if (!existsSync(path.join(dir, u))) fails.push(`link: missing file ${u}`);
+  if (u.startsWith('#')) { if (u.length > 1 && u !== '#top' && !ids.has(u.slice(1))) fails.push(`link: nothing has the id ${u}`); } else if (/^https?:/.test(u)) ext.add(u.replace(/&amp;/g, '&')); else if (!existsSync(path.join(dir, u))) fails.push(`link: missing file ${u}`);
 }
 if (!existsSync(path.join(dir, 'share.jpg'))) fails.push('missing share.jpg');
 if (!DEV && /stand-in/i.test(html)) fails.push('a stand-in is in the published build');
