@@ -1,0 +1,13 @@
+{
+  "name": "numbers-go-up",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "sync": "node tools/sync.mjs",
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --dev",
+    "check": "node tools/check.mjs"
+  }
+}
