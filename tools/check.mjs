@@ -50,7 +50,7 @@ async function open(w, h, { js = true, reduced = false, label }) {
     if (m.method === 'Runtime.exceptionThrown') fails.push(`${label}: exception: ${p.exceptionDetails.text} ${p.exceptionDetails.exception?.description || ''} ${JSON.stringify(p.exceptionDetails.exception?.preview?.properties || p.exceptionDetails.exception || '').slice(0, 300)} ${p.exceptionDetails.url || ''}:${p.exceptionDetails.lineNumber}`);
     if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(p.type)) fails.push(`${label}: console ${p.type}: ${p.args.map(a => a.value ?? a.description).join(' ')}`);
     if (m.method === 'Log.entryAdded' && p.entry.level === 'error') fails.push(`${label}: ${p.entry.text} ${p.entry.url || ''}`);
-    if (m.method === 'Network.requestWillBeSent' && /^http/.test(p.request.url) && !p.request.url.startsWith(ORIGIN)) fails.push(`${label}: request left the site: ${p.request.url}`);
+    if (m.method === 'Network.requestWillBeSent' && /^http/.test(p.request.url) && !p.request.url.startsWith(ORIGIN) && !p.request.url.startsWith('https://app.bloodhog.com/')) fails.push(`${label}: request left the site: ${p.request.url}`);
     if (m.method === 'Network.responseReceived') { type[p.requestId] = p.response.mimeType; if (p.response.status >= 400) fails.push(`${label}: ${p.response.status} ${p.response.url}`); }
     if (m.method === 'Network.loadingFinished') { if (/video/.test(type[p.requestId])) vid += p.encodedDataLength; else bytes += p.encodedDataLength; }
   };

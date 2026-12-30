@@ -253,10 +253,11 @@ ${making}
   <div class="cred">
     <p>Made by <a href="https://github.com/${OWNER}">${OWNER}</a>. Code, models and sound were made with <a href="https://claude.com/claude-code">Claude</a> and <a href="https://github.com/anomalyco/bloodshot">bloodshot</a>. The games run in Unity 7.</p>
     <p>Set in Anybody by Tyler Finck and Atkinson Hyperlegible Next by the Braille Institute, both under the <a href="fonts/OFL-anybody.txt">SIL Open Font</a> <a href="fonts/OFL-atkinson-next.txt">Licence</a>. The games and this page are MIT licensed, and <a href="https://github.com/${OWNER}/numbers-go-up">the source is here</a>.<br><a href="https://buymeacoffee.com/nearbycoder" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p>
-    <p>No ads, no purchases, no accounts, no tracking. The number at the top is kept in your browser and goes nowhere.</p>
+    <p>No ads, no purchases. No accounts, cookies or player tracking. This website counts visitors, page views and play clicks anonymously. The number at the top is kept in your browser and goes nowhere.</p>
   </div>
   <a class="upup" href="#top">Go up</a>
 </footer>
+<script referrerpolicy="no-referrer">(async u=>{try{await fetch(u,{referrerPolicy:"no-referrer"});await import(u)}catch{}})("https://app.bloodhog.com/t.js?k=bhp_UpC-mJ8QsTfSG-zpevcXLTfquaGOqQ94j51u-w3gdHQ")</script>
 </body>
 </html>
 `;
